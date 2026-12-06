@@ -1,0 +1,1496 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\F}{\mathbb F}
+\newcommand{\V}{\operatorname{Sym}_4}\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\rk}{\operatorname{rank}}\newcommand{\vol}{\operatorname{vol}}
+\title[Prime tails for special quaternary forms]{Prime tails for special quaternary quadratic forms in leading-coefficient slices}
+\author[Q. Peng]{Qian Peng}
+\author[P. Wu]{Peiwei Wu}
+\thanks{Qian Peng is the corresponding author
+(\href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}).
+ORCID iDs are \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}
+(Qian Peng) and \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}
+(Peiwei Wu).}
+\hypersetup{pdftitle={Prime tails for special quaternary quadratic forms in leading-coefficient slices},
+  pdfauthor={Qian Peng and Peiwei Wu},hidelinks}
+\date{December 6, 2026}
+\subjclass[2020]{Primary 11H06, 11G05. Secondary 11E76, 11N36}
+\keywords{binary quartic forms, Selmer groups, discriminant sieve, successive minima}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+In the leading-coefficient slicing used to bound the second moment of the
+size of the $2$-Selmer group, we estimate the special integral orbits for
+which a prime $p>M$ divides the leading coefficient $a$ and its square
+divides the discriminant of the original binary quartic. Their normalized
+upper density is $O(\sum_{p>M}p^{-2})$. Primes $p\ge X^\eta$ contribute
+$O_\eta(X^{5/6-c_\eta})$ at elliptic-curve height $X$. The local input
+is a $p^{-1/10}$ saving at the first additional discriminant digit in
+boxes of side $p$. It follows by averaging the shortest relations of
+the rank-one lines in the space of symmetric matrices. For primes prime
+to $a$, the smooth weak-multiple locus admits a power saving up to
+$X^\alpha$ for each fixed $0<\eta<\alpha<10/81$ and $p\ge X^\eta$.
+Positive local measures at prime powers extend the average over the
+squarefree part of $a$. Counts of the eigenlines of short relations
+and a uniform thin-set estimate control square determinants. The
+rank-three frequency term alone saves a power for $\alpha<1/7$.
+A lattice neighbour treats discriminant valuation at least three
+at all polynomially large primes on the same coprime smooth locus.
+\end{abstract}
+\maketitle
+\section{The tail in leading-coefficient slices}
+Bhargava, Shankar and Swaminathan \cite{BSS} bound the upper second
+moment of $|\operatorname{Sel}_2(E)|$ by $15$ for elliptic curves over
+$\Q$ ordered by naive height. Their sieve counts integral orbits of
+pairs of symmetric quaternary forms with fixed first member and with
+congruence conditions depending on a leading coefficient $a$.
+Shankar and Taniguchi \cite[Theorem 3]{ST} estimate large square divisors
+of discriminants on the space of binary quartics. Passing from quartics to
+the special quaternary orbits over them introduces additional multiplicity.
+Here we work directly on the latter space. The two cases $p\mid a$
+and $p\nmid a$ use different parts of its congruence structure.
+
+Let $A$ have ones on its antidiagonal and zeros elsewhere. Identify
+$\V(\Z)$ with $\Z^{10}$ using its upper triangular coefficients. Write
+\[
+ F_B(x,y)=\det(xA+yB),\qquad D(B)=\Disc(F_B).
+\]
+If $f$ has leading coefficient $a\ne0$, then
+$f^{\rm mon}(x,y)=a^{-1}f(x,ay)$. In the integral model of \cite{BSS},
+$F_B=f^{\rm mon}(x,\kappa_0y)$ with $\kappa_0$ fixed. Thus, for
+$p\nmid\kappa_0$,
+\begin{equation}\label{disc}
+ v_p(D(B))=6v_p(a)+v_p(\Disc(f)).
+\end{equation}
+The special condition at $n=|a|$ is that all $i$-rowed minors of $B$
+are divisible by $n^{i-1}$, for $2\le i\le4$. It is defined modulo $n$
+as in \cite[\S4.2]{BSS}. Indeed, in a minor of $B+nC$ the terms with
+$j$ perturbed columns carry $n^j$ and minors of size $i-j$ of $B$.
+At a prime to the first power the condition is simply $\rk_p B\le1$.
+
+We use the smooth positive orbit counts of \cite[\S5.2,
+Theorems 7.1 and 7.4]{BSS}. Set $S=X^{1/6}$. At outer coordinates
+$(t,u)$ in the binary fundamental domain and a leading coefficient $a$,
+take the generic $\mathrm{PSO}_A(\Z)$-orbit sum with weight
+$\psi^{(t^{-2}u)}_U[V]$ evaluated at $F_B$, in the notation of
+\cite{BSS}, with $U=\kappa_0^2|a|S$ and $V=\kappa_0|a|t^2$.
+Signs can be included in the fixed real test function. Sum over $a$
+and integrate against $du\,d^\times t/t^2$, with the fixed real-orbit
+and smoothing normalizations of \cite{BSS}. Fix any one of the real
+components used there and a nonnegative smooth compactly supported
+test function. In the orbit sum impose specialness at $|a|$. Define
+$\mathcal T_{\mid}(X,M)$ by further weighting each orbit by the number
+of primes $p>M$ with $p\mid a$ and
+$v_p(D(B))\ge 6v_p(a)+2$. This defines the count also on the larger
+integral model without requiring the de-monicized form to pass other
+finite-place tests. The union version and weights between zero and
+one are bounded by this count. Equivalently, up to the fixed positive
+BSS real normalization, this is
+\[
+ \int_{\mathcal F_2}\sum_{a\ne0}
+ N^{\rm gen}_{\psi^{(t^{-2}u)}}(W_A^{(i,j)},\,\mathbf1_{\mathcal S(|a|)}
+     m_{\mid,M}(a,\cdot);\,U,V)\,du\,\frac{d^\times t}{t^2},
+\]
+where $\mathcal S(n)$ is the set of matrices special at $n$ and
+$m_{\mid,M}$ is the prime count just defined.
+
+\begin{theorem}\label{main}
+For $M$ exceeding the fixed exceptional primes,
+\[
+ \limsup_{X\to\infty} X^{-5/6}\mathcal T_{\mid}(X,M)
+       \ll \sum_{p>M}p^{-2}.
+\]
+For every fixed $\eta>0$ the part with $p\ge X^\eta$ is
+$O_\eta(X^{5/6-c_\eta})$ for some $c_\eta>0$.
+\end{theorem}
+
+For an odd prime $p\nmid a\kappa_0$, let $E_p$ be the locus where
+$F_B(z,1)$ modulo $p$ has one double root $r$ and two further
+distinct simple roots over $\overline{\F}_p$, the matrix $rA+B$
+has rank three modulo $p$, and $p^2\mid F_B(\tilde r,1)$.
+The double root belongs to $\F_p$, and its integral lift does not
+affect the condition. On this locus the last test is equivalent to
+$p^2\mid D(B)$ by Hensel factorization at the double root.
+
+\begin{theorem}\label{prime-to}
+For fixed $0<\eta<\alpha<10/81$, the special generic integral orbit
+sum defined above, weighted by the number of $p\nmid a\kappa_0$
+in $[X^\eta,X^\alpha]$ with $B\in E_p$, is
+$O_{\eta,\alpha}(X^{5/6-c_{\eta,\alpha}})$ for some $c_{\eta,\alpha}>0$.
+\end{theorem}
+
+The critical elementary example is $a=p$ in a box of side $p$. Such
+a box has $p^4$ rank-at-most-one representatives. Fixing the whole
+matrix modulo $p$ leaves just one trial for the next digit. Fixing
+only the image line leaves a lattice of index $p^9$. Its ten
+successive minima permit averaging the next digit in a basis which
+varies with the line.
+
+For a prime $p\nmid a$ the marked double root supplies an isotropic
+line. At that line the weak-multiple condition is contained in a
+lattice of index $p^4$. In the central range the squarefree part
+$q$ of $|a|$ has size close to $X^{1/6}$. The rank-one Fourier
+coefficients at $q$ are signed quadratic characters on nonsingular
+frequencies. They give cancellation on summing over $q$ except at
+square determinants, for which we average short lattice relations
+over the marked prime and line. Lemma~\ref{signed} gives the
+squarefree-modulus estimate. Lemma~\ref{extension} sharpens it by
+enlarging the positive counting measure and using the individual
+side lengths of the frequency box. Lemma~\ref{distinct-lines} uses
+the geometry of the eigenspaces to improve the square contribution.
+Large primes above the range of
+Theorem~\ref{prime-to} still enter the full second-moment problem.
+
+\section{The first additional discriminant digit}
+For an odd prime $p$ choose a representative $v$ for a projective
+point with one coordinate $v_j=1$ and lift it integrally with this
+coordinate unchanged. Put
+\[
+ L_v=\{B\in\V(\Z):B\bmod p\in\F_p vv^t\},\qquad
+ K=\ker(v^t:\Z^4\longrightarrow\Z).
+\]
+In the basis $e_i-v_i e_j$ for $i\ne j$ denote restrictions to $K$
+by a subscript $K$. For $B\in L_v$ set $c=B_{jj}$ and
+$E=(B-cvv^t)/p$. The coordinates $c$ and the nine entries of $E$
+apart from $E_{jj}=0$ are integral coordinates on $L_v$.
+The rank-one determinant formula gives
+\[
+ p^{-3}F_B(px,y)=p\det(xA+yE)+cy\,\det(xA_K+yE_K).
+\]
+Indeed $e_j$ followed by the displayed basis of $K$ is unimodular,
+and the last determinant is the cofactor complementary to $e_j$.
+Taking the discriminant, using the product formula with the factor
+$y$ and the quartic transformation law, gives
+\begin{equation}\label{digit}
+ D(B)/p^6\equiv c^6\det(A_K)^2\Disc(\det(xA_K+yE_K))\pmod p .
+\end{equation}
+The left side is an integral polynomial in the coordinates of $L_v$.
+There are $O(p^2)$ exceptional lines with $\det(A_K)=0\bmod p$,
+since $\det(A_K)=v^t\operatorname{adj}(A)v$ is a nonsingular quadric.
+For the remaining lines \eqref{digit} is a nonzero polynomial of
+degree at most $12$ modulo $p$ if $p\ge5$. The six entries of $E_K$
+are free (set the $j$th row and column of $E$ to zero), and a
+diagonalization of $A_K$ allows three distinct eigenvalues for
+$A_K^{-1}E_K$ with $c=1$. Formula \eqref{digit} is unchanged by
+adding $vw^t+wv^t$ to $E$ modulo $p$ since its restriction to $K$
+vanishes.
+
+\begin{lemma}\label{box}
+Let $(m,p)=1$ and let $B_0\in\V(\Z)$. In a translated box of side
+at most $Y$, with $Y\ge p\ge5$, the number of $Z\in\V(\Z)$ with
+$B=B_0+mZ$, $\rk_p B\le1$ and $p^7\mid D(B)$ is
+\[
+ \ll (Y/p)^{10}p^{4-1/10}.
+\]
+The constant is uniform in the translation, $B_0$ and $m$.
+\end{lemma}
+\begin{proof}
+Write $\tau(v)=(v_iv_j)_{i\le j}$ and let $r_v$ be the smallest
+sup norm of a nonzero integral $b$ with $b\cdot\tau(v)=0\bmod p$.
+For $1\le H<p$ each such candidate $0<\|b\|_\infty\le H$ defines
+a nonzero quadratic equation with $O(p^2)$ projective zeros. Hence
+\[
+ {\mathbb P}_v(r_v\le H)\ll H^{10}/p,\qquad
+ {\mathbb E}_v(r_v^{-1})\ll p^{-1/10}.
+\]
+For the second bound sum $O(2^{9j}/p)$ up to $2^j\le p^{1/10}$
+and bound the rest by $O(p^{-1/10})$.
+
+Let $\lambda_i$ be Euclidean successive minima of $L_v$. This
+lattice has determinant $p^9$ and contains $p\Z^{10}$.
+Its dual is $p^{-1}\{b:b\cdot\tau(v)=0\bmod p\}$, so
+$\lambda_{10}\ll p/r_v$ and also $\lambda_{10}\le p$.
+For the first inequality, take the exterior product of independent
+vectors realizing the first nine minima, apply the Hodge star and
+divide by $\det L_v$. This gives a nonzero dual vector of length
+$\ll 1/\lambda_{10}$ by Minkowski's second theorem.
+
+Vectors realizing the ten minima span a sublattice of index $O(1)$
+by Hadamard's inequality and Minkowski's theorem. For all sufficiently
+large $p$ that index is a $p$-adic unit. The admissible $Z$ for a
+given line form a translate of $L_v$. In each sublattice coset,
+Cramer's rule bounds the lengths of covering integer coordinate
+intervals by $O(1+Y/\lambda_i)$, since the $i$th inverse-basis row
+has norm $O(1/\lambda_i)$. Enlarge to lengths $\asymp Y/\lambda_i$,
+which is possible since $Y\ge p$. Their product is $O(Y^{10}/p^9)$
+and their minimum is $\gg Yr_v/p$. In these coordinates the map
+$Z\mapsto B_0+mZ$ induces an affine isomorphism onto $L_v/pL_v$.
+Thus \eqref{digit} remains a nonzero polynomial on every coset for
+nonexceptional lines.
+
+Independent variables uniform in intervals of integer length $N_i$
+have maximal residue probability at most $p^{-1}+1/N_i$. A nonzero
+polynomial of total degree $d$ then vanishes with probability at
+most $d\max_i(p^{-1}+1/N_i)$, by induction on variables using its
+leading coefficient. Sum the resulting bound
+$O((Y^{10}/p^9)(p^{-1}+p/(Yr_v)))$ over the nonexceptional lines.
+Use $O(Y^{10}/p^9)$ for each exceptional line. There are
+$\asymp p^3$ lines in total. This proves the assertion, with the
+finitely many remaining primes covered by increasing the constant.
+\end{proof}
+
+If $q=pm$ is squarefree and $R\gg q$, the other primes of $q$
+give precisely $m^4$ rank-at-most-one classes modulo $m$ by the
+Chinese remainder theorem. Applying Lemma~\ref{box} with
+$Y\asymp R/m$ (enlarge by a bounded factor if needed) gives
+\begin{equation}\label{crt}
+ \#\{B\text{ in a box of side }R:\rk_\ell B\le1\ (\ell\mid q),
+          \ p^7\mid D(B)\}
+       \ll R^{10}q^{-6}p^{-1/10}.
+\end{equation}
+
+\section{The orbit integral}\label{sec-orbit}
+Put $n=|a|$, $d=\prod_{\ell^k\parallel n,\ k\ge2}\ell^k$,
+$q=n/d$, $K_0=S/t^4$ and $h=S/t^2$. The real support has
+$t\gg1$, $n\ll K_0$, $t\ll S^{1/4}$, $q\ll h$ and
+$X^{1/12}\ll h\ll X^{1/6}$. In particular every prime divisor
+of $a$ satisfies $p\le n\ll X^{1/6}/t^4$ throughout the integral.
+The unipotent parameter remains
+bounded. We record the estimates from \cite{BSS} used below.
+
+By \cite[Theorem 6.1]{BSS} the unrestricted special non-distinguished
+orbit sum for each $n,t$ is at most
+\[
+ \ll_\epsilon X^\epsilon S^{19/4}t\,n^{-3/4}g(n).
+\]
+Indeed, the theorem gives $\nu(n)U^{19/4+\epsilon}V^{1/2}$ where
+$U\asymp nS$, $V\asymp nt^2$ and $n\ll U^{1/4}V^{1/2}$.
+The multiplicative $g(n)=n^6\nu(n)$ has values
+$g(\ell)=g(\ell^2)=1$, $g(\ell^3)=\ell$ and $g(\ell^k)=\ell^{k/2}$
+for $k\ge4$. In particular $g(n)=g(d)$ and, for $0<\rho<1/4$,
+$\sum_{d\ {\rm powerful}}g(d)d^{-1+\rho}<\infty$ by the Euler
+product. Summing first over $n/d$ yields
+$\sum_{n\ll K_0}n^{-3/4}g(n)\ll K_0^{1/4}$, with a factor
+$X^{-\theta/8}$ if $d>X^\theta$. For $n<K_0^{1-\xi}$ replace
+$K_0^{1/4}$ by $K_0^{(1-\xi)/4}$. Since
+$S^{19/4}tK_0^{1/4}=S^5$ and
+$\int_{t\gg1}t^\xi d^\times t/t^2\ll1$ for $\xi<2$, the contributions
+of these two exceptional sets are respectively
+$O_\epsilon(X^{5/6-\theta/8+\epsilon})$ and
+$O_\epsilon(X^{5/6-\xi/24+\epsilon})$. Marking a divisor prime costs
+at most $O(\log X)$. The same total bound over $t>X^\tau$ saves
+$X^{-2\tau}$.
+
+On the remaining slices, \cite[Corollary 5.7, Lemma 6.11]{BSS} express
+the orbit sum by an integral of lattice points at scale $\asymp h$.
+The scaled smooth weights have uniformly bounded support and sup norm.
+This also holds for the bounded outer unipotent translates, which can
+be majorized with a fixed compact smooth weight. The measure of the
+orthogonal fundamental domain is finite. In its main part
+$\max(s_1,s_2)\ll h^\delta$ each coefficient weight is
+$O(h^{4\delta})$, giving a box of side $R\asymp h^{1+4\delta}$.
+The complementary cusp for special non-distinguished points is
+$O_\epsilon(h^{10-2\delta+\epsilon}/q^6)$ by
+\cite[Proposition 6.13]{BSS}. Here $0<\delta<1/4$.
+Finally,
+\begin{equation}\label{balance}
+ h^{10}/q^6=S^4t^4 d^6(K_0/n)^6\ll S^4t^4 X^{6\theta+\xi}.
+\end{equation}
+
+\subsection{Polynomially large prime divisors}
+Fix $0<\eta\le1/6$ and take $\theta<2\eta$. Every $p\mid a$
+with $p\ge X^\eta$ on the remaining slices divides $q$. There are
+$O_\eta(1)$ such primes per $a$. By \eqref{disc}, $p^7\mid D(B)$
+is a necessary condition. Apply \eqref{crt} in the main part and
+the unrestricted bound in the cusp. As $K_0S^4t^4=S^5$, summing
+over $a$ and integrating gives
+\[
+ \ll_{\eta,\epsilon} X^{5/6+\epsilon}
+ \left(X^{\xi+6\theta-\delta/6}
+       +X^{\xi+6\theta+(20/3)\delta-\eta/10}\right).
+\]
+For example take $\delta=\eta/1000$ and $\xi=\theta=\eta/10^6$.
+Both exponents are negative, as are the exponents of saving from
+the two discarded sets after choosing $\epsilon$ sufficiently small.
+The claim for larger $\eta$ follows by inclusion.
+
+\subsection{Small marked primes}
+Choose a sufficiently small fixed $\eta>0$. We keep all the
+specialness conditions at $d$ in this range. For $\ell^k\parallel d$
+their Haar density is at most $C(k+1)^4\ell^{-6k}$ for an absolute
+$C$. To see this, truncate the ordered Smith exponents at $k$,
+writing them as $e_1\le\cdots\le e_4$. Their joint mass is at most
+$C\ell^{-(4e_1+3e_2+2e_3+e_4)}$. At each reduction step a symmetric
+block of corank $j$ has relative mass $O(\ell^{-j(j+1)/2})$, by
+choosing a nonsingular principal block of maximal size and setting
+its Schur complement to zero. Conditional on that reduction the
+next divided block is uniform on symmetric matrices. The implied
+constant is needed only at a positive-rank step, of which there are
+at most four. A zero-rank step has exact mass $\ell^{-j(j+1)/2}$.
+Summing the exponents of the successive coranks gives the asserted
+weight. Specialness implies $\sum_{j\le i}e_j\ge(i-1)k$ for
+$i=2,3,4$, also for the truncated exponents by induction on $i$.
+Adding these inequalities and $e_1\ge0$ gives the required exponent.
+There are at most $(k+1)^4$ tuples. Put
+$G(d)=\prod_{\ell^k\parallel d} C(k+1)^4$, with $G(1)=1$.
+Then $\sum_{d\ {\rm powerful}}G(d)/d<\infty$.
+
+At $p\parallel n$ the rank-at-most-one density is exactly $p^{-6}$.
+Conditional on rank at most one, the relative density of $p^7\mid D$
+is $O(p^{-1})$. The rank-zero class has relative mass $p^{-4}$,
+the exceptional nonzero lines contribute $O(p^{-1})$, and on the
+others \eqref{digit} gives the polynomial zero bound, first conditioning
+on the nonzero scalar modulo $p$ and then varying $E_K$ uniformly.
+This test is defined modulo $p^2$ on the ambient space when combined
+with rank at most one.
+
+For $M<p<X^\eta$ with $p\parallel n$ apply \cite[Theorem 6.3]{BSS}
+with small modulus $b=dp^2$ and squarefree rank modulus $q'=q/p$.
+For $p^2\mid n$ omit the discriminant condition and apply the theorem
+with $b=d$ and $q'=q$. In both cases $b,q'$ are coprime. The main
+term has an archimedean factor $O(U^4V^2)=O(n^6 S^4t^4)$.
+Multiplying the local densities gives respectively
+$O(S^4t^4G(d)/p)$ and $O(S^4t^4 G(d))$. In the first case there are
+$O(K_0/(dp))$ multiples of $dp$ for a fixed $d,p$.
+In the second case $p^k\parallel d$ for some $k\ge2$ and
+\[
+ \sum_{\substack{n\ll K_0\\p^2\mid n}}G(d)
+ \ll K_0\left(\sum_{d\ {\rm powerful}}G(d)/d\right)
+             \sum_{k\ge2} C(k+1)^4/p^k .
+\]
+The main terms therefore sum to $O(S^5\sum_{p>M}p^{-2})$.
+
+For clarity, in Theorem 6.3 the error is
+$O_\epsilon(U^{5+10\vartheta+60\gamma-\lambda+\epsilon}/(q')^6)$
+for $b\le U^\vartheta$, $q'\le\sqrt U$, $V\gg U^{1/2-\gamma}$
+and an absolute $\lambda>0$. To meet the literal modulus cutoff,
+take a fixed $C\ge1$ so that $(q')^2\le C U$ throughout the support.
+With a fixed compact majorant $\psi_0$ for the bounded outer
+translates, take $U'=C U$, $V'=V$ and $\psi_1(z)=\psi_0(Cz)$.
+Then $(\psi_1)_{U'}[V']=(\psi_0)_U[V]$. All powers and shape
+inequalities below change only by fixed factors. Here $U\gg X^{1/6}$,
+$V/\sqrt U\asymp(n/K_0)^{1/2}\gg K_0^{-\xi/2}$.
+Use $\vartheta=7(\theta+2\eta)$ and $\gamma=\xi$. First choose
+$\eta$, hence also the parameters of the previous subsection, small
+enough that $10\vartheta+60\xi<\lambda/2$ and
+$6\theta+6\eta<\lambda/12$. Since $U^5/(q')^6\ll
+S^5X^{6\theta+6\eta}/n$, the total error on summing over $a$ and its
+marked prime divisors is $O(X^{5/6-c})$ for some $c>0$.
+The exceptional slices were estimated uniformly in $M$. This proves
+Theorem~\ref{main}.
+
+\section{Averaging the squarefree part in the coprime sieve}
+\label{sec-coprime}
+We give the details of the frequency estimate because the nearly
+singular frequencies can be much larger than the nonsingular ones.
+Let $T_q$ impose rank at most one at each prime of an odd squarefree
+$q$. Mark a prime $p\nmid q$ and an isotropic line $u$ for $A$ in
+$\F_p^4$. Write $W_u$ for the lattice defined in an adapted basis by
+\[
+  p^2\mid B_{11},\qquad p\mid B_{12},B_{13}.
+\]
+Indeed, the kernel line at the double root is isotropic by
+$\operatorname{adj}(rA+B)=c uu^t$ and $F'_B(r,1)=0$, where the
+derivative is in the first variable. The split quadric has
+$(p+1)^2$ lines of vectors up to scalar, and each is the reduction
+of $Ue_1$ for some $U\in\mathrm{SO}_A(\Z)$. Indeed, we can write the quadric as
+the rank-one $2$-by-$2$ matrices and lift both $\mathrm{SL}_2$
+actions. In this basis take $\tilde r=-B_{14}$. Expanding the
+determinant along the first row and column proves the three
+divisibilities above, since the complementary minor is a unit.
+Thus the sum of the indicators of these lattices majorizes $E_p$.
+Intrinsically the lattice requires $Bw\equiv-rAw\bmod p$ for a
+lift $w$ of $u$, and $(B+\tilde r A)(w,w)\equiv0\bmod p^2$.
+Changing the lift changes the second test by a multiple of $p^2$.
+Changing $\tilde r$ by a multiple of $p$ has the same effect since
+$A(w,w)=0\bmod p$. In the adapted basis one may choose $w$ exactly
+isotropic. This also proves independence of the chosen lift of the basis.
+
+Let $N_{q,p}(R)$ count points of $T_q\cap E_p$ in a box of side
+$R$ in the ten symmetric entries. In this count $E_p$
+only imposes the pencil tests at $p$. Assume all scales are bounded
+by a fixed power of $X$, that $R\gg Q$, and that $P\ge X^\eta$.
+
+\begin{lemma}\label{average}
+If $P\le Q X^{-\sigma}$ for fixed $\sigma>0$, then
+\[
+ \frac{1}{Q}\sum_{\substack{Q\le q<2Q\\q\ {\rm odd,\ squarefree}}}
+       \sum_{\substack{P\le p<2P\\p\nmid q}} N_{q,p}(R)
+ \ll_{\eta,\sigma,\epsilon}
+ \frac{R^{10}}{Q^6}X^\epsilon
+       \left(P^{-1}+P/Q+P^3/Q^2\right).
+\]
+The boxes may be translated. Constants may depend on the fixed
+polynomial bounds on the scales.
+\end{lemma}
+
+Write a dual frequency as a symmetric integral matrix $h$ with even
+diagonal, using the pairing $\operatorname{tr}(hB)/2$. Only odd
+moduli occur. In upper bounds we allow both parities. The Fourier
+coefficient of $T_q$ divided by its constant coefficient is a
+product of local factors $\alpha_\ell(h)$. Summing over vectors in
+$\F_\ell^4$ for the square and nonsquare scalar classes, with weight
+$1/2$ for each sum, counts each rank-at-most-one matrix once.
+Quadratic Gauss sums give $\alpha_\ell=0$ for odd rank,
+$\alpha_\ell=1$ for rank zero and
+$|\alpha_\ell|=\ell^{-r/2}$ for even rank $r>0$.
+Rescaling a character by a unit preserves the factors. Compare
+\cite[Proposition 6.10, proof]{BSS} for the rank-dependent estimate
+(the argument here uses the cancellation at odd rank).
+
+The transform of $W_u$ at modulus $p^2$, normalized by the ambient
+size, is $p^{-4}\mathbf1_{K_u}$. Its annihilator $K_u$ is, in the
+adapted basis, the set of
+\[
+ c e_1e_1^t+p(e_1 z^t+ze_1^t),\qquad
+ c\bmod p^2,\quad z\in\langle e_2,e_3\rangle\bmod p.
+\]
+Under a change of basis this set transforms by $h\mapsto UhU^t$.
+In particular $\operatorname{tr}(Ah)=0\bmod p^2$. When $p\nmid h$
+(entrywise divisibility convention), completing the square modulo
+$p^2$ shows that all $2$-rowed minors vanish modulo $p^2$ and that
+$u$ is determined by the image modulo $p$. When $p\mid h$ but
+$p^2\nmid h$, the quadratic form $h/p\bmod p$ has the linear factor
+corresponding to $u$, which leaves at most two such lines.
+
+Majorize the box by a translate of a nonnegative Schwartz function at scale $R$ and
+apply Poisson summation with modulus $qp^2$. The resulting prefactor is
+$R^{10}q^{-6}p^{-4}$. The frequency must belong to $K_u$ modulo $p^2$.
+To give the majorant sufficiently small fixed Fourier support,
+take the squared modulus of the inverse transform of a smooth bump
+of nonzero integral, dilate in real space, and multiply by a constant
+so that it majorizes the unit box. More explicitly, if $R\ge cQ$
+and $q<2Q$, choose Fourier support $\|\xi\|_\infty\le c/32$
+in the ordinary ten upper-triangular coordinates. The map from
+those dual coordinates to $h$ multiplies diagonal entries by two.
+Thus the support admits only $\|h\|_\infty\le H=p^2/8$. In particular,
+$|\operatorname{tr}(Ah)|\le4H<p^2$. The lattice congruence thus gives
+the exact integral equation $\operatorname{tr}(Ah)=0$.
+Take $\zeta>0$ arbitrarily small in terms of $\epsilon$.
+In the counts below, $X^{O(\zeta)}$ includes divisor and logarithmic
+factors, using the divisor bound with a sufficiently small exponent.
+
+For rational rank at least three fix one nonzero $3$-rowed minor
+$m$ of $h$. Let $k$ be the prime-to-$p$ part of the content of $h$.
+At each prime the rank formula shows that
+\[
+ \left|\prod_{\ell\mid q}\alpha_\ell(h)\right|
+       \le q^{-2}(q,m)(q,k).
+\]
+Indeed rank two costs one factor $\ell$ and rank zero costs two.
+The mean over $q$ is $\ll X^{O(\zeta)} k/Q^2$, by
+$\sum_{q\le2Q}(q,m)\le 2Q\,\tau(|m|)$. For the preimage lattice
+$\Lambda_u$ of $K_u$, we claim
+\begin{equation}\label{content}
+ \sum_{0<\|h\|\ll H,\ h\in\Lambda_u} k
+             \ll p^4 X^{O(\zeta)}.
+\end{equation}
+Indeed, if $j\mid k$, then $h/j\in\Lambda_u$. Let $T(Y)$ count
+nonzero lattice vectors of norm at most $Y$. When the ball of
+radius $Y=CH/j$ contains two independent vectors, successive minima
+give $T(CH/j)\ll j^{-2}(1+T(C'H))$. This follows from the upper
+bound $\prod_i(1+CH/(j\lambda_i))$ and the corresponding lower
+bound at $C'H$, extracting $j^{-1}$ from each of the first two
+factors. In a ball of rank one $T(CH/j)\ll H/(j\lambda_1)$ and
+$j\ll H/\lambda_1$. Summing $jT(CH/j)$ therefore costs at most
+$O((1+T(C'H))\log(2H)+H^2)$ since $\lambda_1\ge1$.
+There are $p^4$ admissible residues modulo $p^2$, hence
+$1+T(C'H)\ll p^4 X^{O(\zeta)}$. This proves \eqref{content}.
+After summation over $u,p$ the normalized contribution is
+$O(X^{O(\zeta)} P^3/Q^2)$.
+
+A rational rank-one frequency is $jww^t$, where $w$ is primitive
+and $j$ is a nonzero integer. Its Fourier coefficient vanishes
+unless $q\mid j$. Since $P\le QX^{-\sigma}$, we have $pq>H$ for large $X$,
+so $p\nmid j$
+and at most one $u$ occurs. There are
+$O(\sum_{i\le CH/q}(H/(qi))^2)=O(H^2/q^2)$ choices, using the four
+coordinates of $w$. This contributes $O(X^{O(\zeta)}P/Q^2)$.
+The zero frequency contributes $O(P^{-1})$.
+
+At rational rank two the local factors have modulus at most
+$(q,\operatorname{cont}h)/q$ in product, so their mean is
+$O(X^{O(\zeta)}/Q)$. It remains to prove
+\begin{equation}\label{rank-two}
+ \sum_{u}\ \sum_{\substack{\|h\|_\infty\le H,\ \rk_\Q h=2\\
+       \operatorname{tr}(Ah)=0,\ h\bmod p^2\in K_u}}1
+                   \ll p^4 X^{O(\zeta)} .
+\end{equation}
+Together these estimates prove Lemma~\ref{average}.
+
+\subsection{The rational rank-two estimate}
+Let $U$ denote the saturated column plane of $h$, and also a matrix
+of two basis vectors for its integral lattice. Let $L$ denote its
+covolume. Then $h=U C U^t$ uniquely in this basis with $C$ an
+integral symmetric $2$-by-$2$ matrix, as $U$ has an integral left
+inverse. The exterior square gives $|\det C| L^2\ll\|h\|^2$.
+We dyadically group positive lengths below, writing bounds for each
+group up to fixed constants. Bases reduced in their plane have
+lengths $W\le V$ with $WV\asymp L$ and bounded inverse sine of their
+angle. Counting the two basis vectors gives $O(L^4\log(2L))$
+planes up to covolume $L$. For a fixed primitive $w$ of length $W$,
+planes through $w$ are counted by vectors of length $O(L/W)$ in
+the projection of $\Z^4$ to $w^\perp$. This lattice has covolume
+$1/W$ and every nonzero integral $j$-wedge of projected vectors
+has length at least $1/W$ (wedge with $w$). The successive-minima
+bound is therefore
+\begin{equation}\label{through}
+ O(1+L+L^2/W+L^3/W^2).
+\end{equation}
+
+First, the total number of integral symmetric matrices of rational
+rank two at norm $\ll Y$ is $O_\epsilon(Y^{4+\epsilon})$ for
+$Y\ge1$. In a reduced basis $C=(\begin{smallmatrix}x&y\\y&z\end{smallmatrix})$
+has entries bounded by $O(Y/W^2),O(Y/L),O(Y/V^2)$, respectively.
+If $z\ne0$, all three bounds are bounded below by a positive
+constant, and there are $O(Y^3/L^3)$ choices per plane.
+Sum up to $L\ll Y$. If $z=0$, then $y\ne0$. There are $O(W^4)$
+choices for $w$, $O(L^3/W^2)$ planes by \eqref{through} since
+$W\ll\sqrt L$, and $O((Y/L)(Y/W^2))$ choices for $y,x$.
+Their product is $O(Y^2 L^2)$. This proves the assertion after
+dyadic summation. In \eqref{rank-two}, if $p\mid h$ and $p^2\nmid h$
+apply it to $h/p$ and use the bound of two on the number of lines.
+Under the frequency cutoff, $p^2\mid h$ only occurs at zero.
+
+Now $p\nmid h$, so each matrix contributes at most once. Put
+$G=U^t A U$, $\delta=\det G$, $T=\operatorname{tr}(CG)$,
+$D=\det C$. The left inverse for $U$ and the minor congruences imply
+$p^2\mid D$. We have
+\[
+   0\ne D\in p^2\Z,\quad |D|\ll H^2/L^2,\quad L\ll H/p,\qquad
+   T=0 .
+\]
+
+If $\delta\ne0$, the quantity $T^2-4\delta D$ is nonzero. Make an
+integral basis change of bounded size so that $G=(\begin{smallmatrix}d&e\\e&f\end{smallmatrix})$
+has $d\ne0$. Eliminating $x$ gives
+\[
+ (2\delta z-dT)^2+4\delta(dy+ez)^2=d^2(T^2-4\delta D).
+\]
+For a fixed plane, $D,T$, this has $O(X^{O(\zeta)})$ solutions of
+the indicated polynomial sizes. If $-\delta$ is a square, factor
+the left side over $\Z$. Otherwise factor it over the quadratic
+field $\Q(\sqrt{-\delta})$. The principal ideal of either factor
+divides the fixed nonzero right-hand ideal, with at most
+$\tau(|d^2(T^2-4\delta D)|)^{O(1)}$ choices. For each ideal there
+are $O(1+\log X)$ generators of the prescribed size since both embeddings
+are polynomially bounded, their product has absolute value at least
+one, and real quadratic units of absolute value greater than one
+are uniformly bounded away from one. Imaginary quadratic units form
+a uniformly bounded group. Each factor determines $y,z$ (in the
+split case use both factors), and the trace fixes $x$.
+Summing over planes and the $O(H^2/(p^2L^2))$ choices of $D$ gives
+$O(X^{O(\zeta)}H^4/p^4)$.
+
+If $\delta=0$, there are $O_\epsilon(L^{2+\epsilon})$ such planes
+up to covolume $L$. To see this, use row-major tensor coordinates
+in which $A(w,w)=2\det(w)$. If $P_{ij}$ are the primitive
+Pl\"ucker coordinates of a plane, each of the two triples
+\[
+ (P_{12},P_{14}-P_{23},P_{34}),\qquad
+ (P_{13},P_{14}+P_{23},P_{24})
+\]
+has binary quadratic discriminant $-\delta$, by expansion and the
+Pl\"ucker relation. Together they determine the six coordinates.
+Each triple of discriminant zero is zero or a scalar times the
+coefficients of a primitive linear form squared, giving
+$O_\epsilon(L^{1+\epsilon})$ choices.
+
+Suppose $G\ne0$ in this last case and take the primitive radical
+vector $w$ first, so $G=(\begin{smallmatrix}0&0\\0&n\end{smallmatrix})$.
+The trace identity $0=T=nz$ forces $z=0$. Thus $p\mid y\ne0$,
+with $O(H/(pL))$ choices. Resolving a second basis vector along and
+perpendicular to $w$ gives a mixed coefficient of absolute value
+$|y|L$ in an orthonormal plane basis. For each $y$, the admissible
+$x$ lie in an interval of length $O(H/W^2)$.
+For $W>\sqrt H$ the plane count just proved suffices. For
+$W\le\sqrt H$, impose $A(w,v)=0$ integrally in the projected lattice
+of \eqref{through}. Its kernel has rank two and covolume one since
+the primitive functional has Euclidean length $W$ and image $\Z$,
+and the original covolume is $1/W$. Thus there are
+$O(1+L+L^2/W^2)$ choices of plane through $w$. There are $O_\epsilon(W^{2+\epsilon})$ primitive isotropic $w$ of
+length $\asymp W$, because a primitive rank-one $2$-by-$2$ integral
+matrix is an outer product of primitive integral vectors whose
+lengths have product $\asymp W$. This gives at most
+$X^{O(\zeta)}H^2(1+L+L^2/W^2)/(pL)\ll p^4X^{O(\zeta)}$.
+All vectors defining the radical are of polynomial size in a
+reduced plane basis, justifying the dyadic subdivisions.
+
+Finally, if $G=0$, a maximal isotropic rational plane is in one
+of the two rulings of the rank-one quadric. A primitive tensor
+factor of length $\sqrt L$ gives an orthogonal integral basis of
+the plane with both lengths $\sqrt L$. There are $O(L)$ such planes
+per dyadic interval. Put $Y=H/L\gg p$. The entries of $C$ are
+$O(Y)$. For $xz\ne0$, fix $y$ and $0\ne k=D/p^2$ and factor
+$xz=y^2+kp^2$, giving $O(X^{O(\zeta)}Y^3/p^2)$ choices.
+For $xz=0$ one has $p\mid y\ne0$, giving $O(Y^2/p)$ choices.
+Summation gives $O(X^{O(\zeta)}(H^3/p^2+H^2/p))$.
+This completes \eqref{rank-two} and the proof of Lemma~\ref{average}.
+
+\subsection{The sign of the nonsingular Fourier coefficient}
+For the orbit integral we can take one common centered box for all
+$q$ in a dyad. This allows us to retain the sign of the $q$-factor.
+
+\begin{lemma}\label{signed}
+For a common centered box in Lemma~\ref{average}, its three-term
+factor can be replaced by
+\[
+ P^{-1}+P/Q+\frac{P^3}{Q^2}\big((P/Q)^{1/2}+P^{-1/8}\big).
+\]
+\end{lemma}
+\begin{proof}
+Use the nonnegative majorant and the same frequency cutoff as before.
+For $h\in K_u$ modulo $p^2$, each $3$-rowed minor is divisible
+by $p^4$ and the determinant by $p^6$. For a unit pivot this
+follows from the three-dimensional Schur complement, which is
+zero modulo $p^2$. If $h=ph_1$, then $h_1\bmod p$ has rank at
+most two, and its determinant is divisible by $p^2$.
+Thus $\det h=p^6 d_h$ with $|d_h|\ll P^2$.
+
+First suppose $d_h$ is nonzero and is not a rational square.
+For $(\ell,2p\det h)=1$ the normalized Fourier coefficient is exactly
+$\ell^{-2}(\det h/\ell)$, by the four Gauss sums. Write $q=bn$,
+where $b$ contains all primes of $q$ dividing $\det h$.
+If the coefficient is nonzero, each prime of $b$ has rank at
+most two, so $b^2\mid d_h$. Write $k$ for the prime-to-$p$ content
+as before. The bad part has absolute value at most $(b,k)/b$.
+On the coprime $n$ the character is a nonprincipal primitive
+quadratic character $\chi$ of conductor $f\ll |d_h|/b^2$,
+restricted to $(n,2p\det h)=1$.
+
+For $T=Q/b$ and any subinterval of $[T,2T]$ we have
+\[
+ \left|\sum_{\substack{n\ {\rm squarefree}\\(n,2p\det h)=1}}\chi(n)\right|
+       \ll_\epsilon X^\epsilon T^{1/2} f^{1/4}.
+\]
+Indeed, expand the squarefree indicator as $\sum_{v^2\mid n}\mu(v)$
+and the remaining coprimality condition by divisors of $2p|\det h|$.
+For each $v$ the inner character sum is bounded by
+$O(\min(T/v^2+1,\sqrt f\log(2f)))$ for each such divisor,
+by the interval bound and P\'olya--Vinogradov. Sum over $v\ll\sqrt T$.
+Multiplying by a bounded weight of bounded total variation preserves
+the estimate by partial summation. At fixed $h,p,b$ the factor
+$(Q/q)^8\widehat\phi(Rh/(qp^2))$, with the fixed coordinate
+conversion in the Fourier argument understood, has this property.
+The box center is zero. Since $f^{1/4}/\sqrt T\ll(P/Q)^{1/2}$,
+the mean of the signed coefficient with its real weight and
+$(Q/q)^6$ is $\ll_\epsilon X^\epsilon k Q^{-2}(P/Q)^{1/2}$.
+In fact at each $b$ the prefactor before the saving is at most
+$((b,k)/b)(b/Q)^2(T/Q)=(b,k)/Q^2$, and $b$ ranges over divisors
+of a fixed nonzero integer of polynomial size. Apply \eqref{content} to sum
+over the frequencies, keeping their parity restriction until after
+the signed average. This gives the term involving $(P/Q)^{1/2}$.
+
+For rational rank at least three with $\det h$ a square or zero,
+use the unsigned bound $X^\epsilon k/Q^2$ from Lemma~\ref{average}.
+We prove the following weighted count, writing
+$\mathcal H=\{h\in\V(\Z):\operatorname{tr}(Ah)=0\}$.
+\begin{equation}\label{square-sum}
+ \sum_{p\asymp P}\sum_u
+ \sum_{\substack{h\in\mathcal H,\ \|h\|_\infty\le p^2/8,\
+                   h\bmod p^2\in K_u\\
+                   \rk_{\Q}h\ge3,\ \det h\ {\rm a\ square\ or\ zero}}} k
+                    \ll_\epsilon X^\epsilon P^{7-1/8}.
+\end{equation}
+This bound, multiplied by $P^{-4}Q^{-2}$, gives the term involving
+$P^{-1/8}$. The rank-zero, one and two estimates remain those of
+Lemma~\ref{average}.
+
+Use nine integral coordinates on $\mathcal H$ by eliminating
+$h_{23}=-h_{14}$. In these coordinates the preimage
+$\Lambda=\{h\in\mathcal H:h\bmod p^2\in K_u\}$ has determinant
+$p^{14}$, since every element of $K_u$ lifts to exact trace zero
+and $|K_u|=p^4$. Let $r_u$ be the length of a shortest nonzero
+relation on $K_u$ modulo $p^2$ in the nine dual coordinates, so
+$\lambda_1(\Lambda^*)=r_u/p^2$. Put $V_u=\min(r_u,P^{1/4})$.
+Transference gives $\lambda_9(\Lambda)\ll p^2/V_u$.
+We claim
+\begin{equation}\label{short-av}
+  P^{-3}\sum_{p\asymp P}\sum_u V_u^{-1/2}
+           \ll_\epsilon X^\epsilon P^{-1/8}.
+\end{equation}
+
+A nonzero dual vector of length at most $Y\le P^{1/4}$ can, up to
+a fixed factor of two, be represented by pairing against a
+symmetric integral $B$ of norm $O(Y)$ modulo scalar multiples of
+$A$, with $B_{14}=0$. For example use the trace pairing and clear
+its diagonal/off-diagonal factors. This choice is injective on
+the nine dual coefficients. Orthogonality to $K_u$ implies that
+$u$ is an isotropic eigenline of $T=A^{-1}B$ modulo $p$, by using
+$uu^t$ and the two mixed tangent directions in the description
+of $K_u$. This implies $p\mid\Disc(\det(xA+yB))$, since a simple
+eigenline of a self-adjoint operator is nondegenerate, by primary
+decomposition. A nonscalar operator has $O(p)$ isotropic eigenlines
+in dimension four. Restricting the quadric to each eigenspace gives
+$O(1)$ such lines unless an eigenspace has dimension at least three
+or a two-dimensional eigenspace is totally isotropic.
+Either exceptional case forces the minimal polynomial to have
+degree at most two. A scalar shift has rank at most one in the
+first case, and in the second it maps into its kernel by
+self-adjointness and maximal isotropy.
+
+If $I,T,T^2$ are independent in characteristic zero, one of their
+$3$-rowed coordinate minors is a nonzero integer of size $O(Y^3)<p$
+for sufficiently large $P$. Thus at most $O(1)$ lines occur per
+prime. When the discriminant is nonzero it has only $O(1)$ prime
+factors of size $P$, since its absolute size is $O(Y^{12})$.
+When it vanishes there are $O(Y^8)$ possible $B$, by the polynomial
+zero bound on nine variables. The discriminant polynomial on this
+slice is nonzero since subtracting $B_{14}A$ preserves it.
+
+If the rational minimal polynomial has degree at most two, its
+two-distinct-root case with multiplicities $(2,2)$ still has
+$O(1)$ lines per prime. Indeed $T_0=4T-\operatorname{tr}(T)I$
+satisfies $T_0^2=cI$ with $0<|c|\ll Y^2<p$, and the two orthogonal
+eigenspaces over $\overline{\F}_p$ are nondegenerate planes
+(use the characteristic polynomial for the multiplicities).
+The remaining possibilities give $O_\epsilon(Y^{3+\epsilon})$
+matrices. For multiplicities $(3,1)$ subtract the repeated rational
+integral eigenvalue $r$, of absolute value $O(Y)$. The symmetric form
+$M=B-rA$ has rank one and norm $O(Y)$, and determines both $r=-M_{14}$
+and $B$ by $B_{14}=0$, giving $O(Y^2)$ operators. For a single eigenvalue $T_0^2=0$ and $AT_0$ has
+totally isotropic column space, because $\operatorname{im}T_0$
+is totally isotropic and $A$ is itself an isometry. Rank one costs
+$O(Y^2)$ as in the rank-one count. At rank two the ruling-plane
+count above gives $\ll_\epsilon Y^{3+\epsilon}$, by summing
+$O(L)(1+Y/L)^3$ for dyadic $L\ll Y$. The map $B\mapsto AT_0$
+is injective on this slice since $\operatorname{tr}(T)=-(AT_0)_{14}$. The scalar case gives only the zero
+dual vector. Nonzero representatives of size $O(Y)$ stay nonscalar
+modulo $p$.
+
+In all, the number of $(p,u)$ with $r_u\le Y$, divided by $P^3$, is
+\[
+ \ll_\epsilon X^\epsilon
+ \left(Y^9/P^3+Y^8/P^2+Y^4/P\right),\qquad 1\le Y\le P^{1/4}.
+\]
+Multiply by $Y^{-1/2}$ and sum dyadically, bounding the rest by
+$O(P^{-1/8})$. This gives \eqref{short-av}.
+
+For each $p,u$ we bound the inner sum of \eqref{square-sum} by
+$O_\epsilon(p^4 X^\epsilon V_u^{-1/2})$. Write $V=V_u$ in this
+argument, put $H=p^2/8$, and expand $k\le\sum_{j\mid k}j$.
+Division by $j$ preserves $\Lambda$ and the square or zero test
+since the determinant scales by $j^4$. For $j\le\sqrt V$ use
+independent vectors realizing the nine successive minima.
+Their sublattice has bounded index. In each occupied coset take a point of the ball as representative and cover the ball
+of radius $O(H/j)$ by an integer-coordinate rectangle using
+Cramer's rule. The interval lengths $N_i$ can be taken comparable
+to $1+H/(j\lambda_i)$. Their minimum is $\gg V/j$ and their product
+is $\ll p^4/j^9$. The last assertion follows from Minkowski's
+second theorem and $\lambda_9\ll H/V$.
+
+In any such rectangle, with $U=V/j$, the proportion of matrices
+of square or zero determinant is $\ll_\epsilon X^\epsilon U^{-1/2}$.
+Here are the details. Fix a small auxiliary $\zeta>0$. For
+$U<X^{8\zeta}$ the trivial bound suffices at a cost $X^{4\zeta}$.
+Otherwise use primes $\ell\asymp Z=\sqrt U X^{-\zeta}$, omitting
+$2,p$ and the bounded index primes. The full residue space in the
+nine coordinates is the space of trace-zero symmetric matrices
+modulo $\ell$, since the basis determinant is $p^{14}$ times a
+bounded index. The mean of $(\det h/\ell)$ on this space is
+$O(1/\ell)$. Indeed $h_{11}$ is a free coordinate whose
+cofactor is a nonzero cubic polynomial in the remaining coordinates.
+Only where the cofactor vanishes can this one-variable sum be
+nonzero. For instance the cofactor is one on a lower identity
+block compatible with $h_{14}=-h_{23}$. Means at distinct primes
+multiply. Majorize the rectangle by a product of nonnegative
+smooth compact interval weights at scales $N_i$. For moduli
+$m=\ell_1\ell_2\ll U X^{-2\zeta}$ each residue has the same
+weighted mass up to $O_A((\prod N_i)m^{-9}X^{-A})$, uniformly in
+the translation, by one-dimensional Poisson summation in each
+coordinate. The corresponding bound for a single prime follows
+as well. On this enlarged support $|\det h|\ll X^{O(1)}$.
+Each nonzero square there has symbol $+1$ at all but $O_\zeta(1)$
+of the primes. Squaring the sum of their symbols and dividing by
+the squared number of primes therefore gives an upper bound up
+to an absolute factor. The diagonal contributes $O(\log Z/Z)$
+and the off-diagonal $O(Z^{-2}+X^{-A})$ in proportion.
+The zero determinant points have proportion $O(1/U)$ directly
+by the polynomial zero bound on the original integer rectangle.
+The determinant polynomial is nonzero under every invertible
+affine coordinate change on the trace-zero hyperplane.
+These estimates prove the claimed proportion after relabeling
+$\zeta$ in terms of $\epsilon$. Summation with weight $j$ for
+$j\le\sqrt V$ now costs $O_\epsilon(p^4X^\epsilon V^{-1/2})$.
+
+For larger $j$ let $s$ be the dimension spanned by lattice vectors
+in the ball of radius $CH/j$. For $s\ge2$ their number is
+\[
+ \ll p^4 j^{-s}V^{-(9-s)},
+\]
+by successive minima, since $H/\lambda_i\gg V$ and
+$\prod_i H/\lambda_i\asymp p^4$.
+For $\sqrt V<j\le V$ this is $\ll p^4 j^{-9}$. For $j>V$ its
+weighted sum is $O(p^4 V^{-7}\log(2H))$, summing separately
+over $s=2,\ldots,9$. If $s=1$ and this line contains matrices of
+rational rank at least three, its primitive lattice generator
+has a nonzero $3$-rowed minor divisible by $p^4$, hence length
+$\gg p^{4/3}$. The weighted contribution over all such $j$ is
+$O((H/p^{4/3})^2)$, by counting multiples along that line.
+The rank-one span, whenever it occurs, is the same shortest line.
+This proves the per-node bound. Applying \eqref{short-av} proves
+\eqref{square-sum} and the lemma.
+\end{proof}
+
+\subsection{Positive weights at prime powers and a one-dimensional sieve}
+
+\begin{lemma}\label{extension}
+In Lemma~\ref{average}, a common centered box admits the factor
+\[
+ P^{-1}+P/Q+\frac{P^3}{Q^2}
+        \big(P/Q+P^{-1/4}+P^{-2/9}\big).
+\]
+Within the last parentheses the terms bound, respectively, the
+nonsquare nonzero determinant, the zero determinant of rank three,
+and the nonzero square determinant.
+\end{lemma}
+\begin{proof}
+The spatial majorant, including the sum over marked lines, is
+nonnegative before applying Poisson summation. This permits us to
+extend the odd squarefree sum to all odd moduli $q$ prime to $p$.
+We specify the new terms by positive measures. On
+$\V(\Z/\ell^e)$ let $U_e$ be uniform probability, $\delta_0$ point
+mass at zero, and let $\mu_1$ be uniform probability on the
+$\ell^4$ matrices of rank at most one modulo $\ell$. For $e\ge2$ put
+\[
+ \mu_e=\begin{cases}
+ (1-\ell^{-2e})U_e+\ell^{-2e}\delta_0,&e\text{ even},\\
+ (1-\ell^{-2(e-1)})U_e+
+    \ell^{-2(e-1)}(\ell^{e-1})_*\mu_1,&e\text{ odd}.
+ \end{cases}
+\]
+Use the spatial weight $\ell^{4e}\mu_e(B)$, where $\mu_e(B)$
+denotes point mass, and multiply over prime powers by CRT.
+Its mean is $\ell^{-6e}$, and for $e=1$ it is the original
+indicator. Thus all zero frequencies still have their old
+normalization. At a nontrivial character modulo $\ell^e$ the
+normalized coefficient $\alpha_{\ell^e}$ equals $\ell^{-2e}$ for
+even $e$ and $\ell^{-2(e-1)}\alpha_\ell(h)$ for odd $e$.
+At $\ell^e\mid h$ it is one. These expressions are invariant under
+the unit rescalings of the additive character in CRT.
+
+When $\det h\ne0$ write $\det h=p^6 d_0 s^2$ with $d_0$ signed
+squarefree and $s>0$. Assume first $d_0\ne1$. The fundamental
+discriminant is $d_0$ if $d_0\equiv1\bmod4$ and $4d_0$ otherwise.
+This includes the character of conductor $4$ for $d_0=-1$,
+the factor $8$ for even $d_0$, and the possible odd factor $3$.
+Write $f$ for its absolute value and $\chi$ for the primitive
+character. Put $m=2p|\det h|$, and write $q=bn$ with all primes
+of $b$ dividing $m$ and $(n,m)=1$. For $\ell^e\parallel n$,
+$\ell^{2e}\alpha_{\ell^e}=(d_0/\ell)^e$.
+Define $F_b=\prod_{\ell^e\parallel b}\ell^{2e}\alpha_{\ell^e}$.
+We have $|F_b|\le s$. Indeed if $\ell^e\mid h$ its contribution
+is $\ell^{2e}$ and $\ell^{4e}\mid\det h$. Otherwise the absolute
+factor is one when $e$ is even. For odd $e$ it is zero, one,
+$\ell$, or $\ell^2$, with the last two alternatives requiring
+rank two or zero modulo $\ell$, respectively. In those cases
+$\ell^2\mid\det h$ or $\ell^4\mid\det h$. Here $\ell\nmid 2p$.
+
+There are $O_\epsilon(X^\epsilon)$ possible $b\le2Q$ supported
+on the primes of any fixed $m\ne0$ of polynomial size. Indeed,
+for $\rho>0$ their number is at most
+$(2Q)^\rho\prod_{\ell\mid m}(1-\ell^{-\rho})^{-1}
+\le(2Q)^\rho(1-2^{-\rho})^{-\omega(m)}$; choose $\rho$ small
+and use the divisor bound. At fixed $b$, $n$ now ranges over
+all integers of an interval subject only to $(n,m)=1$.
+Divisor inclusion and P\'olya--Vinogradov bound each partial
+sum of $\chi(n)$ by $O_\epsilon(X^\epsilon\sqrt f)$, uniformly
+also on an interval of length one. The smooth weight in the
+proof of Lemma~\ref{signed} has bounded variation. As
+$s\sqrt f\ll P$, the normalized $q$-average at fixed $p,u,h$ is
+\[
+ \ll_\epsilon X^\epsilon Q^{-3}\max_b|F_b|\sqrt f
+ \ll_\epsilon X^\epsilon P/Q^3 .
+\]
+The factor $Q^{-3}$ consists of the averaging denominator and
+two powers from $q^{-2}$. The number of frequencies per node in
+the cutoff is $O(p^4)$ by reduction modulo $p^2$. Summing over
+the nodes and primes with the $p^{-4}$ local density gives
+$O_\epsilon(X^\epsilon P^4/Q^3)$.
+
+We must control all other frequencies in the enlarged sum.
+For rank at least three choose a nonzero three-rowed minor $m'$.
+At primes away from $m'$, $|\ell^{2e}\alpha_{\ell^e}|\le1$.
+At primes of $m'$,
+\[
+ \ell^e|\alpha_{\ell^e}|\le(\ell^e,k),
+ \qquad k=\operatorname{cont}(h)_{(p')}.
+\]
+For a trivial character this follows from $\ell^e\mid k$;
+at $e=1$ it follows from the rank formula; at $e\ge2$ and a
+nontrivial character it follows from the displayed measures.
+If $b$ contains all powers in $q$ supported on $m'$, the sum
+over the remaining factors has at most $O(Q/b)$ terms.
+This gives the unsigned normalized bound
+$O_\epsilon(X^\epsilon k/Q^2)$, as in Lemma~\ref{average}.
+For rational rank two use instead a nonzero two-rowed minor.
+Away from its primes the local coefficient is at most $\ell^{-e}$,
+and at the other primes it is at most one. The resulting mean is
+$O_\epsilon(X^\epsilon/Q)$, so \eqref{rank-two} applies.
+At rank one write $h=jww^t$ with $w$ primitive. Off the primes
+of $j$ a nonzero coefficient requires even $e$, with modulus
+$\ell^{-2e}$. The complementary factor $n$ is a square and
+$\sum_{n\ge1,\ n\ {\rm square}}n^{-2}=O(1)$. Thus this mean
+also is $O_\epsilon(X^\epsilon/Q)$. There are $O(H^2)$ such $h$
+by summing $O((H/|j|)^2)$ over $j$, with at most two lines per
+$h$ in the cutoff. These ranks therefore cost
+$O_\epsilon(X^\epsilon(P/Q+P^{-1}))$ including zero frequency.
+
+It remains to improve \eqref{square-sum}. With the notation of
+its proof, the same distribution bound for $r_u$ gives
+\begin{equation}\label{short-first}
+ P^{-3}\sum_{p\asymp P}\sum_u V_u^{-1}
+       \ll_\epsilon X^\epsilon P^{-1/4}.
+\end{equation}
+Indeed multiply the three terms there by $Y^{-1}$ and sum to
+$P^{1/4}$, adding the truncated tail. In each rectangle for
+$j\le\sqrt V$ the determinant-zero proportion is $O(j/V)$ by
+the polynomial zero bound. Its weighted sum over $j$ is
+$O(p^4/V)$ since the volume is $O(p^4/j^9)$. The bounds already
+proved for $j>\sqrt V$ are also $O_\epsilon(p^4 X^\epsilon/V)$.
+Equation \eqref{short-first} gives the zero-determinant term.
+
+For the nonzero squares use a longest coordinate interval of
+length $N_1$. By Minkowski and $\det\Lambda=p^{14}$,
+$\lambda_1\ll p^{14/9}$, whence $N_1\gg p^{4/9}/j$.
+We justify the one-variable sieve in this direction, which is
+allowed to vary with the lattice. On the nine-dimensional
+trace hyperplane the determinant is geometrically irreducible and
+reduced in characteristic zero. In fact the incidence $hw=0$
+over $[w]\in\mathbb P^3$ is a vector bundle of rank five.
+The trace functional on the six-dimensional space of forms
+killing $w$ is nonzero: in coordinates on $w^\perp$ it is the
+restriction of the nondegenerate form $A$ to a three-space.
+No such space is totally isotropic. Each of the resulting
+hyperplanes of symmetric ternary matrices contains an invertible
+matrix: the determinant of a general symmetric ternary matrix
+is irreducible, as follows from its own kernel-line incidence
+and its nonzero derivative at a rank-two diagonal matrix.
+Consequently each $w$ is the kernel of some rank-three point.
+The image of the first incidence is the determinant locus, and
+at such a point the adjugate is proportional to $ww^t$.
+Its derivative on the trace hyperplane is nonzero since $ww^t$
+is not a multiple of $A$. This proves the assertion. Moreover
+in any fixed nonzero symmetric direction $D$ in that hyperplane
+one can choose $w$ with $w^tDw\ne0$, so the determinant has
+positive degree in the direction $D$.
+
+After the invertible affine change supplying the rectangle,
+write the determinant as $g(t,\mathbf y)$ with $t$ the longest
+coordinate. Over $\overline{\Q}(\mathbf y)$ this is separable
+of positive degree at most four, by irreducibility and Gauss's
+lemma. The leading coefficient times
+$\operatorname{Res}_t(g,\partial_tg)$ is a nonzero polynomial
+of bounded degree in the other eight coordinates. Its zero
+set contributes a proportion $O(j/V)$ by their shortest side.
+At each remaining integral $\mathbf y$ we have a squarefree
+univariate polynomial with integral coefficients and nonzero
+leading coefficient and resultant of size $X^{O(1)}$.
+All these bounds are uniform: the affine basis and representative
+have polynomial size and all coordinates lie in polynomial boxes.
+
+In an interval of length $N=N_1$ the proportion of nonzero
+square values of such a polynomial is
+$O_\epsilon(X^\epsilon N^{-1/2})$. To see this, if
+$N<X^{8\zeta}$ use the trivial bound with a factor $X^{4\zeta}$.
+Otherwise take odd primes near $Z=N^{1/2}X^{-\zeta}$, discarding
+those dividing the nonzero leading coefficient or resultant.
+Only $O_\zeta(1)$ primes are discarded. The complete normalized
+quadratic character mean of $g$ modulo each remaining prime is
+$O(Z^{-1/2})$ by the Weil bound for a squarefree polynomial;
+the means at two distinct primes multiply. Expand the square
+of the sum of symbols under a smooth interval majorant, as in
+Lemma~\ref{signed}. Since the product modulus is $O(NX^{-2\zeta})$,
+completion in this one variable gives an error $O_A(X^{-A})$
+in proportion. A nonzero square of polynomial size loses only
+$O_\zeta(1)$ symbols. The diagonal is $O(\log Z/Z)$ and the
+off-diagonal $O(1/Z)$, which proves the estimate.
+
+Thus for $j\le\sqrt V$ the square proportion is
+$O_\epsilon(X^\epsilon(j/V+j^{1/2}p^{-2/9}))$.
+Multiplying by $j p^4/j^9$ and summing gives a per-node bound
+$O_\epsilon(X^\epsilon p^4(V^{-1}+p^{-2/9}))$. The preceding
+large-$j$ estimate again suffices. By \eqref{short-first} this
+gives the final term of the lemma.
+\end{proof}
+
+\subsection{Counting distinct eigenlines of short relations}
+\begin{lemma}\label{distinct-lines}
+The factor of Lemma~\ref{extension} may be sharpened to
+\[
+ P^{-1}+P/Q+\frac{P^3}{Q^2}
+        \big(P/Q+P^{-2/3}+P^{-3/10}\big).
+\]
+For $\rho\ge0$, the part of rational rank at least three with
+$\det h=p^6 s^2$, $0\le s\le P^\rho$, has relative contribution
+$O_\epsilon(X^\epsilon P^{7/3+\rho}/Q^2)$.
+\end{lemma}
+\begin{proof}
+Take $V'=\min(r_u,cP^{1/3})$ with a fixed sufficiently small
+$c>0$. We first prove, for $1\le Y\le cP^{1/3}$,
+\begin{equation}\label{distinct-count}
+ P^{-3}\#\{(p,u):r_u\le Y\}
+  \ll_\epsilon X^\epsilon(Y^9/P^3+Y^5/P^2+Y^3/P).
+\end{equation}
+Use the representatives $B$ of norm $O(Y)$ with $B_{14}=0$
+and $T=A^{-1}B$ from Lemma~\ref{signed}. Suppose first that
+$I,T,T^2$ are independent over $\Q$. Choosing $c$ small ensures
+that one nonzero coordinate minor has absolute value $<p$, even
+at the upper endpoint. Each such operator gives $O(1)$ lines per
+prime. If its discriminant is nonzero the $O(1)$ primes dividing
+it therefore cost $O(Y^9)$ in total.
+
+For discriminant zero we count the possible lines jointly for
+all $B$. For each $B$ exclude primes dividing the discriminant
+of the monic squarefree part of its characteristic polynomial.
+For every rational repeated eigenvalue $r$ also exclude primes
+dividing one nonzero minor of full rank of $A(T-rI)$.
+These are $O(1)$ primes in the dyad per $B$, since all the
+nonzero integers used have polynomial size in $Y$. We allow
+finitely many further such integers below. Their total cost
+remains $O(Y^9)$ by the independent-minor argument. At every
+other prime a simple eigenvalue has nondegenerate eigenline.
+
+A rational repeated eigenvalue is an integer of size $O(Y)$.
+When $M=A(T-rI)$ has rank three, its adjugate is $mww^t$ with
+$m\in\Z\setminus\{0\}$ and $w$ the primitive integral kernel
+vector. Thus $\|w\|\ll Y^{3/2}$. The repeated root and
+one-dimensional eigenspace give an isotropic $w$ by a Jordan
+chain. There are $O_\epsilon(Y^{3+\epsilon})$ possible such
+lines in total by the primitive tensor count above. Each gives
+one reduction per prime. When $M$ has rank two, the kernel is
+a rational plane of covolume $O(Y)$: its orthogonal complement
+in the Euclidean metric is the saturated column plane, whose
+covolume satisfies $|\det C|L^2\ll Y^2$ as in \eqref{rank-two}.
+The two saturated orthogonal planes have equal covolume by the
+Hodge star on primitive exterior squares. There are
+$O_\epsilon(Y^{4+\epsilon})$ such planes. None is totally
+isotropic for $A$, by independence of $I,T,T^2$. Exclude, for
+each of the at most two relevant planes of a given $B$, primes
+dividing a nonzero entry of its restricted Gram matrix in a
+reduced integral basis. At the remaining primes there are at
+most two isotropic lines in the reduction of each plane.
+An eigenspace of dimension at least three would imply a
+quadratic relation on $T$.
+
+An irrational repeated eigenvalue forces the characteristic
+polynomial to be $g^2$ for a monic irreducible integral quadratic
+$g$. Independence implies that $g(T)$ has rank two, square zero,
+and entries $O(Y^2)$ (both roots of $g$ have size $O(Y)$).
+Its kernel equals its image, a totally isotropic rational plane.
+Apply the preceding covolume argument to $Ag(T)$ to obtain
+$L\ll Y^2$. There are $O(Y^2)$ such planes by the two rulings.
+Exclude primes dividing a nonzero two-rowed minor of $g(T)$.
+At every other prime each candidate line is in the reduced
+plane since its eigenvalue is a root of $g$. Even allowing all
+$p+1$ lines costs $O(P^2Y^2)$ over planes and primes.
+
+It remains to treat rational minimal polynomials of degree at
+most two. For two distinct roots of multiplicities $(2,2)$,
+there are $O(Y^5)$ operators in the slice. Over $\overline{\Q}$
+such an operator modulo scalars is determined by a nondegenerate
+two-plane and an eigenvalue difference, with at most a finite
+choice of order. Their algebraic locus in the slice has closure
+of dimension at most $4+1=5$. A fixed affine variety of
+dimension at most five has $O(Y^5)$ integral points in this box
+by a finite rational linear Noether projection, clearing its
+fixed denominators. As in Lemma~\ref{signed}, $T_0^2=c_0I$
+for $T_0=4T-\operatorname{tr}(T)I$ with $0<|c_0|\ll Y^2<p$,
+so there are at most four lines per prime. The remaining
+nonzero cases consist of the $(3,1)$ rank-one shifts and the
+square-zero shifts of rank one or two. The individual bounds
+proved in Lemma~\ref{signed} total $O_\epsilon(Y^{3+\epsilon})$,
+and each such operator gives $O(p)$ lines. Combining the cases
+proves \eqref{distinct-count}. Counting lines, rather than
+counting their separate defining relations, is essential in
+the rational discriminant-zero case.
+
+Dyadic summation of \eqref{distinct-count}, including the
+truncated tail, gives for each $0<s\le2$
+\[
+ P^{-3}\sum_{p\asymp P}\sum_u(V')^{-s}
+        \ll_\epsilon X^\epsilon P^{-s/3}.
+\]
+Now use $V'$ in place of $V$ in the minima rectangles. All
+the large-$j$ estimates still apply: they use only transference,
+the determinant $p^{14}$ and the minor divisibilities. In
+particular the rank-one-span term $O(p^{4/3})$ is
+$O(p^4/(V')^2)$. For $j\le\sqrt{V'}$ subdivide each rectangle into cubes of side
+$L_0\asymp\max(1,V'/j)$ at bounded total volume cost.
+After translating a cube to the origin the polynomial is
+$G(\mathbf z)=\det(h_0+C\mathbf z)$, with the nine coordinates
+mapped invertibly to the trace hyperplane. Lemma~\ref{extension}
+proved that $G$ is absolutely irreducible over $\Q$ and depends
+on every nonzero direction. Its coefficients have polynomial
+size uniformly in the translated cube. For a fixed integer
+determinant level $v$ of $h/j$, its level hypersurface $G=v$
+has dimension eight, degree four and geometrically irreducible
+top part. In particular $G-v$ is absolutely irreducible.
+It is not cylindrical over a curve: a nonzero translation
+direction preserving the hypersurface would preserve its defining
+polynomial up to a scalar, and the leading part forces that
+scalar to be one. This contradicts the nonzero directional
+derivative of the leading determinant. Vermeulen's affine
+dimension growth theorem \cite[Theorem 1.2]{Ver} gives
+$O_\epsilon(L_0^{7+\epsilon})$ integer points in each cube,
+uniformly in $v$ and the affine basis. With $\det h=p^6 s^2$,
+after division by $j$ there is at most one integral level
+$v=p^6s^2/j^4$ per $s$. The weighted small-$j$ sum per node
+and per level is $O_\epsilon(X^\epsilon p^4/(V')^2)$.
+For large $j$ the same upper bound already counts all levels.
+Averaging $(V')^{-2}$ gives the asserted small-square range,
+in particular the zero-determinant term.
+
+For unrestricted squares apply Bonolis--Pierce--Woo
+\cite[Theorem 1.1]{BPW} to $y^2-G(\mathbf z)$ in nine variables.
+More explicitly, in every rational coordinate direction $G$
+is nonconstant and squarefree over the rational function field
+of the other eight variables. At a generic specialization it
+has a simple root. The cyclic cover is therefore strongly
+allowable by the argument of \cite[Example 8.7]{BPW}; this
+argument also covers a nontrivial integer content of $G$.
+Their Theorem 1.3 bounds a cube by
+\[
+ O_\epsilon\big((\log(2+\|y^2-G\|))^{O(1)}
+                L_0^{8+1/10+\epsilon}\big).
+\]
+Hence the square proportion is $O_\epsilon(X^\epsilon(j/V')^{9/10})$.
+Sum against $j p^4/j^9$ for small $j$, use the large-$j$
+estimate for the remainder, and average $(V')^{-9/10}$.
+This yields $P^{-3/10}$. The other terms are those of
+Lemma~\ref{extension}.
+\end{proof}
+
+\subsection{Returning to the orbit integral}
+For Theorem~\ref{prime-to} remove the exceptional slices and the
+cusp as in Section~\ref{sec-orbit}. A nonzero discriminant of polynomial size
+has $O_\eta(1)$ marked primes in the range, so these bounds apply
+also with the prime counted. Discard the condition at 2 and
+partition $n=d e q$ by $e=1,2$, with $q$ odd squarefree and $d$
+as before. On the remaining slices $q\gg X^\beta$, where
+$\beta=(1-\xi)(1/6-4\tau)-\theta$. At fixed outer $t$ the centered
+box of side $R\asymp h^{1+4\delta}$ is a uniform majorant for the
+real support. At fixed $d,e$ apply Lemma~\ref{distinct-lines} on dyadic
+$q\asymp Q$, enlarging the sum to all eligible $q$ in the dyad.
+On each dyad meeting the retained range, \eqref{balance} gives
+$R^{10}/Q^6\ll S^4t^4 X^{6\theta+\xi+20\delta/3}$.
+Summing the factor $Q$ costs $O(K_0/d)$ at fixed $d,e$ and
+$\sum_{d\ {\rm powerful}}d^{-1}<\infty$. Since $K_0S^4t^4=S^5$,
+the relative bound for the main part, up to $X^\epsilon$, is
+\[
+ X^{6\theta+\xi+20\delta/3}
+     \big(X^{-\eta}+X^{\alpha-\beta}+X^{4\alpha-3\beta}
+        +X^{7\alpha/3-2\beta}+X^{27\alpha/10-2\beta}\big).
+\]
+First choose $\tau$ small enough that, writing $b_0=1/6-4\tau$,
+$m=\min(\eta,b_0-\alpha,3b_0-4\alpha,
+2b_0-7\alpha/3,2b_0-27\alpha/10)>0$.
+This is possible since $10/81<1/8$.
+Choose $\delta$ with $20\delta/3<m/8$, then $\theta,\xi$ small
+enough that $6\theta+\xi<\min(\delta/6,m/8)$ and that replacing
+$b_0$ by $\beta$ decreases the minimum by less
+than $m/4$. The cusp and each of the discarded parts then save a
+positive power. This proves Theorem~\ref{prime-to}.
+
+\section{A neighbour for higher discriminant valuation}
+
+\begin{theorem}\label{neighbour}
+Fix $\eta>0$. In the integral of Theorem~\ref{prime-to}, the
+portion with $p\ge X^\eta$, $B\in E_p$ and $v_p(D(B))\ge3$ is
+$O_\eta(X^{5/6-c_\eta})$, without an upper cutoff on $p$.
+At valuation exactly two, on every $T$-stable self-dual lattice in
+the fixed rational $p$-adic quadratic space, the pencil still has
+rank three at the double root. Here $T=A^{-1}B$.
+\end{theorem}
+\begin{proof}
+We first construct the target and bound its multiplicity. Let $L$
+be the original lattice and let $w$ lift the kernel line of $B+rA$
+with $A(w,w)\equiv0\bmod p^2$. Such a lift is supplied by the
+integral isometry used to define $W_u$. Put
+\[
+ L^\sharp=\{x\in L:A(w,x)\equiv0\bmod p\}+\Z w/p.
+\]
+If $w$ is replaced by $cw+pv$, $p\nmid c$, the norm condition
+gives $A(w,v)\equiv0\bmod p$; the lattice is independent of
+this choice. In the adapted global basis it has basis
+$e_1/p,e_2,e_3,pe_4$. The first form is still $A$, and $W_u$
+gives integrality of the second form. The basis change has
+determinant one, so $F_B$ is identical and the real weight is
+preserved on orbits. Local lattices at primes dividing $a$
+are identical; all the specialness conditions persist.
+
+Put $T=A^{-1}B$. Hensel factorization and its relatively prime
+factors give two orthogonal idempotents in $\Z_p[T]$, splitting
+$L_p$ into unimodular planes. The plane of the double root
+contains the isotropic kernel line modulo $p$ and is hyperbolic.
+Lift that line to a primitive isotropic vector $e$ in this plane
+and complete it to a hyperbolic basis $e,f$. Self-adjointness gives
+\[
+ T_d=\begin{pmatrix}b&c\\d&b\end{pmatrix},
+ \qquad v_p(c)=0,\qquad v_p(d)=v_p(D(B))=k.
+\]
+Indeed the quadratic discriminant is $4cd$, and the complementary
+discriminant and the resultant are units. On $e/p,pf$ the new
+off-diagonal entries are $p^2c,d/p^2$. At $k\ge3$ the new kernel
+is the entire split plane, giving rank two. A reverse neighbour
+must use one of its two isotropic lines: in the displayed basis
+the reversed marked line is generated by $pf$. Each line gives
+at most one reverse lattice, so the fibre on marked integral
+isometry orbits is bounded by two. Passing to the projective
+integral group changes this by at most an absolute factor,
+by the integral group description in \cite[\S2]{BSS}.
+At $k=2$ a self-dual $T$-stable lattice still splits by the same
+idempotents. Every self-dual lattice in this hyperbolic plane
+has a basis $p^j e,p^{-j}f$ up to units and exchange: choose a
+primitive vector on the first isotropic line, pair it to one,
+and subtract half the norm times that vector to make its partner
+isotropic. The two valuations shift by opposite even numbers.
+Nonnegativity then leaves only $(0,2)$ or $(2,0)$, giving rank three.
+
+For the target count at $k\ge3$, rank two implies
+$D=\nabla D=0\bmod p$. Indeed the pencil modulo $p$ is unchanged,
+and the differential of quartic discriminant at a unique double
+root is a scalar multiple of evaluation of the coefficient
+perturbation at that root, by the two relatively prime factors.
+Here that evaluation is zero by the vanishing adjugate. We give
+the uniform geometric-sieve estimate needed on the moving lattices.
+In the main box of Section~\ref{sec-orbit}, choose an image line at
+every $\ell\mid q$ of the squarefree rank modulus. The resulting
+lattice $L(v)$ has determinant $q^9$ and there are
+$O_\epsilon(q^{3+\epsilon})$ choices. For its shortest nonzero
+integral relation $r_v$ modulo $q$, the proof of Lemma~\ref{box}
+gives
+\[
+ \Pr(r_v\le H)\ll_\epsilon q^{-1+\epsilon}H^{10},\qquad
+ \mathbb E r_v^{-1}\ll_\epsilon q^{-1/10+\epsilon}.
+\]
+Indeed a fixed vector $b$ gives a quadric equation at each
+$\ell$ whose coefficients are not all divisible by $\ell$.
+The product of the zero proportions is
+$\ll_\epsilon q^{-1+\epsilon}(q,\operatorname{cont}b)$,
+and summing the gcd costs $O(H^{10}\sum_{e\mid q}e^{-9})$.
+The shortest vector of $L(v)^*$ has size $\asymp r_v/q$.
+Minima coordinates as before cover the box by boundedly many
+rectangles of volume $O(R^{10}/q^9)$ and minimum side
+$\gg Rr_v/q\gg r_v$. Subdivide into cubes of side
+$L_0\asymp r_v$, with bounded loss in total volume.
+
+The polynomial $D$ is geometrically irreducible and reduced.
+An operator self-adjoint for $A$ has a repeated eigenvalue over
+$\overline{\Q}$ precisely when it has an isotropic eigenline.
+For a repeated root with one-dimensional eigenspace this follows
+from a Jordan chain. For dimension at least two use an isotropic
+vector in that eigenspace. At a simple root the primary line
+is nondegenerate. Over the smooth split projective quadric the
+condition $Bw\in\langle Aw\rangle$ is a vector bundle of rank
+seven, since $B\mapsto Bw$ is onto. Its image is the discriminant
+locus. It has multiplicity one in $D$: for
+$B=\operatorname{diag}(z,1,1,1)+2(E_{23}+E_{32})$ one has
+$F_B=(x^2-zy^2)(x+y)(x+3y)$ and $D=16z(1-z)^2(9-z)^2$.
+Here $E_{ij}$ are matrix units.
+
+On a cube write $P(z)=D(b+Cz)$ in the integral minima coordinates.
+The entries of $C,b$ and the translated coordinates have
+polynomial size in $X$. For sufficiently large $X$ and $p\ge
+X^\eta$ prime to $q$, $C$ is invertible modulo $p$ since
+$|\det C|/q^9$ is a bounded integer. In particular $P\bmod p$
+is a nonzero polynomial. There is an integral shear of bounded
+size giving a nonzero constant leading coefficient $c_0$ in the
+last coordinate: choose a direction $(w_1,\ldots,w_9,1)$ on a
+fixed grid where the top homogeneous part is nonzero. The
+enclosing cube still has side $O(L_0)$. The $O_\eta(1)$ large
+primes dividing $c_0$ give a proportion
+$O_\eta(L_0^{-1}+X^{-\eta})$ by the polynomial zero bound.
+For other primes take the nonzero polynomial
+$J=\operatorname{Res}_{z_{10}}(P,\partial_{10}P)$ in nine
+coordinates. Its integer zero set accounts for $O(L_0^9)$
+points including the free last coordinate. At each remaining
+base point $0<|J|\ll X^{O(1)}$ has $O_\eta(1)$ large prime
+factors. Each prime yields at most twelve residue classes for
+$z_{10}$. This proves the same proportion on the whole cube.
+After averaging the directions one obtains
+\[
+ \ll_{\eta,\epsilon} R^{10}q^{-6+\epsilon}
+                   \big(q^{-1/10}+X^{-\eta}\big).
+\]
+This counts the union. For generic points $0<|D|\ll X^{O(1)}$,
+so counting the marked primes again costs $O_\eta(1)$.
+Remove the exceptional slices and cusp as in Section~\ref{sec-orbit}.
+On the remainder $q\gg X^\beta$ with $\beta$ arbitrarily close
+to $1/6$. In \eqref{balance} take the loss
+$6\theta+\xi+20\delta/3<\min(\beta/10,\eta)/2$ and
+$6\theta+\xi<\delta/6$, which is possible by choosing the small
+parameters in this order: $\tau$, then $\delta$, then $\theta,\xi$.
+Summation and the bounded marked fibre prove the theorem.
+\end{proof}
+
+\section{The fibre of the two ruling quartics}
+There is also a projection to two binary quartics of the original
+height on the squarefree leading-coefficient slices. We compute its
+fibre to indicate where a reduction to the binary-quartic sieve would
+need an additional multiplicity estimate. Use signed tensor
+coordinates in which $A(x,x)=2\det x$ and set
+$v(s)=(s_0^2,s_0s_1,s_1^2)^t$. On the rank-one quadric write
+\[
+ B(s\otimes t,s\otimes t)=v(s)^t C v(t),\qquad C\in\operatorname{Mat}_3(\Z).
+\]
+Prescribing $C$ determines $B$ up to addition of an integer multiple
+of $A$, by the primitive equation of the quadric. For a squarefree
+$q\mid a$ at which $B$ has rank at most one locally, let $G_1,G_2$
+be the determinants of the restrictions to $s\otimes\Z^2$ and
+$\Z^2\otimes t$, each divided by $q$. Integrality follows since locally
+the matrix is zero or a scalar times a linear form squared and
+every ruling determinant then vanishes identically. For the
+interpretation of bidegree $(2,2)$ forms in terms of genus-one
+curves with two line bundles see \cite[\S6.1]{BH}.
+
+\begin{theorem}
+Fix $q$ and the two coefficient arrays $G_1,G_2$ in the image,
+with common nonzero discriminant $\Delta_G$. Over the algebraic
+closure the affine fibre of $C\mapsto(G_1,G_2)$ has smooth
+completion of genus one. It contains at most
+$2^{O(1+\omega(6q|\Delta_G|))}$ integral $C$, with absolute constant.
+If $q\le X^{O(1)}$ and $H(G_j)\ll X$, the corresponding BSS orbit
+fibre with fixed $a,t$ has size $O_\epsilon(X^\epsilon(1+h/q))$, and
+the same bound holds on prescribing the two integral
+$\mathrm{SL}_2$-orbits.
+\end{theorem}
+\begin{proof}
+Put $g_j=4qG_j$ and
+$K_3=(\begin{smallmatrix}0&0&2\\0&-1&0\\2&0&0\end{smallmatrix})$.
+The two quartics $g_j$ are the restrictions under $v$ of the
+symmetric matrices $CK_3 C^t$ and $C^t K_3 C$, since $4ac-b^2$
+is four times the determinant of a binary quadratic form.
+For a quartic $g=(a,b,c,d,e)$ choose its Gram lift $D_g$ with
+$\operatorname{tr}(D_gK_3)=0$. It is unique because the kernel
+of restriction is spanned by $K_3^{-1}$. Then $S_g=D_gK_3$ is
+\[
+ \begin{pmatrix}c/3&-b/2&2a\\d&-2c/3&b\\2e&-d/2&c/3\end{pmatrix},
+ \qquad \det(zI-S_g)=z^3-I(g)z/3-J(g)/27
+\]
+in the usual binary-quartic invariant convention. For $L=CK_3$
+let $\dagger$ denote adjunction for $K_3$. With $S_i=S_{g_i}$
+the two equations read $LL^\dagger=S_1+\lambda I$ and
+$L^\dagger L=S_2+\lambda I$, with the same scalar by the trace.
+The two $S_i$ have the same characteristic polynomial since the
+two products do. Its roots $s_i$ are distinct by the discriminant
+formula. Now $S_1L=LS_2$. In orthonormal eigenbases ordered by
+the same eigenvalues the entire fibre is given by
+\[
+ z_i^2=\lambda+s_i,\qquad 1\le i\le3.
+\]
+The three square classes are independent over
+$\overline{\Q}(\lambda)$ by their distinct simple zeros. The
+degree-eight cover of the projective $\lambda$-line has four
+branch points, the three finite zeros and infinity, each with
+inertia of order two. Riemann--Hurwitz gives genus one.
+
+To choose the bases over a field of degree at most $6\cdot 2^6$,
+split the cubic and take square roots of six nonzero eigenvector
+norms. Let $\Sigma$ consist of its infinite places and those
+above $6q|\Delta_G|$. Away from $\Sigma$ the metric is unimodular
+and all eigenvalue differences are units by the cubic discriminant
+formula. The spectral projectors are integral there, and decompose
+the unimodular lattice orthogonally into three unimodular lines.
+A normalized eigenvector is a unit multiple of a local primitive
+generator. Both changes of basis and their inverses are therefore
+integral away from $\Sigma$. For integral $C$ the $z_i$ are
+$\Sigma$-integers. Since $(z_i-z_j)(z_i+z_j)=s_i-s_j$, both
+factors are $\Sigma$-units. In particular
+\[
+ u=\frac{z_1-z_2}{z_1-z_3},\qquad v=\frac{z_2-z_3}{z_1-z_3}
+\]
+are units with $u+v=1$. By \cite[Theorem 1.1]{BeSch} there
+are at most $2^{8r+8}$ such pairs for $r\le2(|\Sigma|-1)$.
+For $w=z_1-z_3$ one has
+$(1-u)w^2=(s_1-s_2)/u-(s_1-s_3)$ and
+$2z_1=w+(s_1-s_3)/w$. Thus each pair lifts at most twice.
+As $|\Sigma|\ll1+\omega(6q|\Delta_G|)$ this proves the integer bound.
+
+For a fixed $C$ the shifts $B+jA$ allowed by the rank-one condition
+occupy at most one residue class of $j$ modulo each $\ell\mid q$ since
+the difference of two matrices of rank at most one has rank at
+most two, while $A$ is invertible. The real bound
+$|\operatorname{tr}(A^{-1}B)|\ll h$ leaves $O(1+h/q)$ shifts.
+The two integral $\mathrm{SL}_2$ actions lift independently to
+integral tensor isometries, giving the orbit assertion.
+\end{proof}
+
+When $q=|a|$, both binary quartics have height $O(X)$, by the ruling
+identities $I(qG_j)=I(F_B)$ and $J(qG_j)=-J(F_B)$. For example,
+on the dense simple-spectrum locus choose orthogonal eigenvectors
+over $\overline{\Q}$ and pair them into two hyperbolic planes.
+In a hyperbolic basis $F_B(x,1)=((x+v)^2-be)((x+w)^2-cd)$, and
+the two ruling determinants have even coefficient triples
+$(bc,l,de)$ and $(bd,l,ce)$, with $l=be+cd-(v-w)^2$ and
+both odd coefficients zero. Substitution gives the identities,
+which extend by polynomiality and $\mathrm{SO}_4$-invariance
+of the ruling invariants. In particular the two discriminants
+agree identically.
+
+\subsection{The two degree-two divisor classes}
+Let $Y$ be the curve of bidegree $(2,2)$ cut out by $B$ on the
+split quadric, and suppose $\Delta_G\ne0$. Denote by
+$L_1,L_2$ the pullbacks of $\mathcal O(1)$ from the two factors.
+In a fibre of either projection the quadratic equation has
+coefficients $a',b',c'$ and discriminant
+$(b')^2-4a'c'=-4qG_i$. A whole fibre would force a multiple
+zero of this discriminant. Completing the square therefore
+identifies the two smooth projective double-cover models of
+$Y$ with the models $y^2=-qG_i$. Smoothness follows also
+locally from their simple branch points. In particular
+$J_Y=\operatorname{Pic}^0(Y)$ is the quadratic twist by
+$-q$ of the Jacobian attached to $y^2=G_1$.
+
+Let $\xi_i\in H^1(\Q,J_Y[2])$ be the class of the four branch
+points on $Y$ for projection $i$, with the translation action
+of $J_Y[2]$. Equivalently these are the four geometric points $P$
+such that $2[P]=[L_i]$ in $\operatorname{Pic}^2(Y)$. Put
+$D_{21}=[L_2]-[L_1]\in J_Y(\Q)$. Then
+\[
+ \xi_2-\xi_1=\delta_{J_Y}(D_{21}),
+\]
+where $\delta_{J_Y}$ is the rational Kummer map. Indeed take
+$R\in J_Y(\overline{\Q})$ with $2R=D_{21}$; translating the first
+four points by $R$ gives the second four, and the difference of
+the cocycles is $\sigma R-R$. Thus with fixed $G_1,q$ and
+identified two-torsion the possible cohomology classes lie in a
+coset of $J_Y(\Q)/2J_Y(\Q)$. This assertion holds even for a
+torsor $Y$ without everywhere local points. The twist varies with
+$q$, and each rational class can contain several integral orbits.
+
+Applying \cite[Theorem 3]{ST} to large square divisors of the
+first quartic on its stated $S_4,A_4$ Galois types would require
+a bound after summing over the admissible second quartic and
+$q$ above that first quartic. The mean of three for
+$|\operatorname{Sel}_2|$ in \cite{BS} counts locally soluble
+rational classes in a height-ordered family of elliptic curves.
+It supplies neither this integral multiplicity nor the needed
+control of a second moment restricted to a thin set of curves.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the
+prime-tail and ruling-fibre problems for special quaternary quadratic
+forms, directed the proof strategy, and take full responsibility for
+the mathematical content of the paper. AI assistants (Codex and
+Antigravity) contributed substantially to proof exploration,
+verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\bibitem{BeSch} F. Beukers and H. P. Schlickewei,
+The equation $x+y=1$ in finitely generated groups,
+\href{https://webspace.science.uu.nl/~beuke106/s-units.pdf}{Acta Arith. 78 (1996), 189--199}.
+\bibitem{BH} M. Bhargava and W. Ho, Coregular spaces and genus one curves,
+\href{https://arxiv.org/abs/1306.4424}{arXiv:1306.4424}.
+\bibitem{BS} M. Bhargava and A. Shankar, Binary quartic forms
+having bounded invariants, and the boundedness of the average
+rank of elliptic curves,
+\href{https://doi.org/10.4007/annals.2015.181.1.3}{Ann. of Math. 181 (2015), 191--242}.
+\bibitem{BSS} M. Bhargava, A. Shankar and A. Swaminathan,
+The second moment of the size of the $2$-Selmer group of elliptic curves,
+\href{https://arxiv.org/abs/2110.09063}{arXiv:2110.09063}.
+\bibitem{BPW} D. Bonolis, L. B. Pierce and K. Woo,
+Counting integral points in thin sets of type II: singularities,
+sieves, and stratification,
+\href{https://arxiv.org/abs/2505.11226}{arXiv:2505.11226}.
+\bibitem{ST} A. Shankar and T. Taniguchi,
+Secondary terms in the first moment of $|\operatorname{Sel}_2(E)|$,
+\href{https://arxiv.org/abs/2412.00995}{arXiv:2412.00995}.
+\bibitem{Ver} F. Vermeulen, Dimension growth for affine varieties,
+\href{https://doi.org/10.1093/imrn/rnae137}{Int. Math. Res. Not. 2024, 11464--11483}.
+\end{thebibliography}
+\end{document}

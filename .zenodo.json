@@ -1,0 +1,27 @@
+{
+  "title": "Prime tails for special quaternary quadratic forms in leading-coefficient slices",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-06",
+  "version": "1.0.0",
+  "language": "eng",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "In the leading-coefficient slicing of Bhargava, Shankar, and Swaminathan for the second moment of the 2-Selmer group of elliptic curves, we prove unconditional prime-tail estimates directly on the space of special integral quaternary quadratic forms. For primes p > M dividing the leading coefficient a with p^2 dividing the binary quartic discriminant, we establish a normalized upper density O(sum_{p>M} p^{-2}) and a power saving O_eta(X^{5/6 - c_eta}) for p >= X^eta via a p^{-1/10} local saving on rank-one image-line lattices. For primes p not dividing a, we obtain a power saving on the smooth weak-multiple locus throughout the range X^eta <= p <= X^alpha for every fixed 0 < eta < alpha < 10/81 (with the rank-three zero-determinant frequency alone saving a power for alpha < 1/7), combining positive local measures at prime powers, eigenline deduplication for short dual relations, Bonolis-Pierce-Woo thin-set estimates, and Vermeulen's uniform affine dimension growth. We also construct an explicit self-dual lattice neighbour eliminating discriminant valuation at least three for all p >= X^eta without upper cutoff, and prove an explicit S-unit bound and genus-one fibre structure for the joint ruling-quartic projection.",
+  "keywords": [
+    "Number theory",
+    "Binary quartic forms",
+    "Selmer groups",
+    "Discriminant sieve",
+    "Successive minima"
+  ]
+}
