@@ -26,5 +26,5 @@
     "discriminant sieve",
     "successive minima"
   ],
-  "notes": "A rank-sensitive third-prime sieve raises the nonzero-square frequency endpoint to 3/23. The third inverse moment of short relations and a seven-dimensional level count raise the rank-three zero endpoint to 4/27. Common divisibility of the generator index gives the squarefree-part threshold 7/186, and counting recovered binary quartics at small index gives the class-group threshold 209/1578. Ambient local density and small-modulus equidistribution give a uniform small-prime tail for the positive orbit integral."
+  "notes": "A rank-sensitive third-prime sieve raises the nonzero-square frequency endpoint to 3/23, with a saving of two thirds of a power of the sieve-prime scale in the double-exceptional pencil count. The third inverse moment of short relations and a seven-dimensional level count raise the rank-three zero endpoint to 4/27 and give the same weighted estimate for one prescribed determinant per prime. Common divisibility of the generator index gives the squarefree-part threshold 7/186, and counting recovered binary quartics at small index gives the class-group threshold 209/1578. Ambient local density and small-modulus equidistribution give a uniform small-prime tail for the positive orbit integral."
 }

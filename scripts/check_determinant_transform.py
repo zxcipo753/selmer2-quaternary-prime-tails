@@ -78,7 +78,21 @@ def check_large_physical_boxes():
                             for i in range(4) for j in range(i,4) if (i,j)!=(0,3))
                 reps.add(key)
         assert len(reps)==p**4-1
-        print("Projected affine cone over F_%d:" % p, len(reps)+1, "points")
+        coords = [(i,j) for i in range(4) for j in range(i,4) if (i,j) != (0,3)]
+        probes = [({(i,i): 1 for i in range(rank)}, rank) for rank in range(5)]
+        # The (2,3) dual coordinate forces the missing (1,4) entry
+        # of H to have the opposite value. This test has rank four.
+        probes.extend([({(1,2): 1}, 4), ({(0,1): 1}, 2),
+                       ({(0,0): 1, (0,1): 2, (1,1): 1}, 1)])
+        for entries, rank in probes:
+            a = [entries.get(ij, 0) for ij in coords]
+            hist = [1] + [0] * (p-1)  # the zero point of the cone
+            for point in reps:
+                hist[sum(x*y for x,y in zip(a, point)) % p] += 1
+            expected = 0 if rank % 2 else p**(4-rank//2)
+            assert abs(fourier_integer(hist)) == expected
+        print("Projected cone over F_%d:" % p, len(reps)+1, "points and",
+              len(probes), "rank-character probes")
 
 
 if __name__=="__main__":

@@ -436,7 +436,7 @@ of $U$ as above so that $q\le\sqrt U$. With
 $\vartheta=7(\theta+2\eta_*)$ we have $b\le U^\vartheta$ and
 $V\gg U^{1/2-\xi}$. For example take
 $\theta=\xi=\eta_*=\min(1,\lambda)/1000$, where $\lambda$ is the
-saving in Theorem~6.3. Then
+saving in the equidistribution theorem of \cite[Theorem 6.3]{BSS}. Then
 \[
  10\vartheta+60\xi<\lambda/2,\qquad
  6\theta+\eta_*<\lambda/12 .
@@ -1222,7 +1222,9 @@ separable over the rational function field of the other eight
 coordinates. A generic specialization has a simple root. The
 resulting double cover is branched in that direction, and its
 quadratic function-field extension has no proper intermediate
-extension. This is the strong allowability argument of Example~8.7,
+extension. An extension coming from the other eight coordinates
+would be unramified at that simple root. This proves strong
+allowability as in Example~8.7,
 also for a nonunit integer content of $G$: a nonzero scalar preserves
 the simple branch over $\overline{\Q}$. Here $m=2$, so the estimate
 is unconditional.
@@ -1332,9 +1334,9 @@ $\chi$ extended by zero,
 \begin{proof}
 Let $S(B)$ be the unnormalized transform with trace pairing on all
 symmetric four-by-four matrices. It depends only on $r=\rk B$.
-Walling \cite[Theorem 1.1(a)]{Walling}, with $n=4$, gives the values
-in the first display below. They are also the quadratic-character
-specialization of Saito \cite[Theorem 1.3(2)(b)]{Saito}. In Walling's formula
+These values follow from Walling \cite[Theorem 1.1(a)]{Walling}
+at $n=4$, or from the quadratic-character case of Saito
+\cite[Theorem 1.3(2)(b)]{Saito}. In Walling's formula
 $m=2$, $c=\lfloor r/2\rfloor$ and the sign from $\chi(-1)^m$ is one,
 so that
 \[
@@ -1478,8 +1480,8 @@ factors cost $O(z^{-4})$. After division by $P^3$ the contribution
 in this case is $\ll_\epsilon X^\epsilon j^9z^4/P^3$.
 
 Suppose next that the pencil discriminant is zero and both ruling
-quartics are nonzero. Each representative then has $O(P)$ marks. Impose the vanishing
-of the pencil discriminant at a third prime $t\asymp z^{1/2}$.
+quartics are nonzero. Each representative then has $O(P)$ marks.
+Impose the vanishing of the discriminant at a third prime $t=o(z)$.
 Let $g_t$ be the indicator of its zero set on the section $B_{14}=0$.
 The section is a fixed complement to $\Q A$, and the discriminant
 is invariant under addition of a scalar multiple of $A$. Its restriction
@@ -1509,22 +1511,41 @@ hence Cauchy--Schwarz gives $\sum_{\|a\|\ll t}|\widehat g_t(a)|\ll t^4$,
 also after this unit rescaling. For $a\ne0$ the matrix $2H(a)$
 is nonzero at both large primes since $t=o(z)$. If at least one
 rank is four, the product of the two cone coefficients is $O(z^{-3})$.
-In the remaining nonvanishing case both ranks are two. Every
-three-rowed minor of $2H(a)$ is then divisible by $ll'$ and is
-$O(t^3)=o(ll')$. Thus $\rk_\Q H(a)\le2$. By the integral
+In the remaining nonvanishing case both ranks are two. Every three-rowed minor of $2H(a)$ is divisible
+by $ll'$ and has absolute value at most $C t^3$ for a fixed $C$.
+If $Ct^3<ll'$, this forces $\rk_\Q H(a)\le2$. By the integral
 rank-two count of Section~\ref{sec-rank-two}, including $O(t^2)$
 rank-one matrices, this allows $O_\epsilon(t^{4+\epsilon})$ choices.
-Each has $|\widehat g_t|\le\widehat g_t(0)\ll t^{-1}$.
-
-Relative to $Y^9/(ll')^5$, the zero frequency and the two nonzero
-parts just estimated contribute in total
+At $t\asymp z^{1/2}$ we have $Ct^3=o(ll')$. Bounding each of
+these coefficients by $\widehat g_t(0)$ gives the relative factor
 \[
  \ll_\epsilon t^{-1}+z^{-3}t^4+z^{-2}t^{3+\epsilon}
- \ll_\epsilon z^{-1/2+\epsilon}.
+ \ll_\epsilon z^{-1/2+\epsilon}
 \]
-Multiplying by the two exceptional factors $O(z^{-4})$ and by
-$O(P)/P^3$ for the marks gives
-$O_\epsilon(X^\epsilon j^9 z^{7/2}P^{-2})$.
+against $Y^9/(ll')^5$. This already suffices for the stated endpoint.
+
+A further saving follows by separating the nonzero ranks at the two
+primes. Choose a prime $t\in[c_1 z^{2/3},2c_1 z^{2/3}]$, with $c_1>0$
+fixed so small that $C(2c_1)^3<1$. The same integral lift applies.
+When both ranks are four, the cone factors give $O(z^{-4})$.
+When just one rank is two, $\det(2H(a))$ vanishes at that prime.
+This quartic in $a$ is nonzero modulo each odd prime, as one sees
+from $H(a)=I$. Since the coordinate intervals of length $O(t)$
+inject modulo $l$ and $l'$ for large $z$, the elementary polynomial
+zero bound leaves $O(t^8)$ frequencies in their union of zero sets.
+When both ranks are two we have the $O_\epsilon(t^{4+\epsilon})$
+integral count above. On any set of $N$ frequencies in the box,
+Parseval and bounded residue multiplicity give Fourier mass
+$O((N/t)^{1/2})$. The zero frequency and the three rank cases
+now give a relative factor
+\[
+ \ll_\epsilon t^{-1}+z^{-4}t^4+z^{-3}t^{7/2}
+                    +z^{-2}t^{3/2+\epsilon}
+ \ll_\epsilon z^{-2/3+\epsilon}.
+\]
+The two exceptional determinant-transform factors cost $O(z^{-4})$,
+and the marks cost $O(P)/P^3$. The contribution is therefore
+$O_\epsilon(X^\epsilon j^9 z^{10/3}P^{-2})$.
 
 It remains to count the representatives with an identically zero
 ruling quartic. A rank-one shift $B-rA=b_0ww^t$ has $r=O(Y)$,
@@ -1554,16 +1575,19 @@ $\ll_\epsilon X^\epsilon(z^{-4}+(j^2+j^3)/P)$.
 Average over ordered pairs of distinct sieve primes and sum with
 weight $j^{-8}$. The single-exception estimate uses
 $\mathbb E U_0^{7/2}\ll_\epsilon X^\epsilon$ by \eqref{first-primal}.
-For the two-exception estimate the content sum is
-$Z^{7/2}\sum_j j^{-5/2}$. Including the diagonal and large content,
-the relative bound, up to $X^\epsilon$, is
+The third-prime saving $z^{-1/2}$ gives
+$Z^{7/2}\sum_j j^{-5/2}$ in the two-exception term. Its refinement
+gives $Z^{10/3}\sum_j j^{-7/3}$. Including the diagonal and large
+content, the relative bound, up to $X^\epsilon$, is
 \[
  Z^{-1}+Z^8P^{-4}+Z^4P^{-9/4}+Z^4P^{-3}
-       +Z^{7/2}P^{-2}+Z^{-4}+P^{-1}.
+       +Z^{10/3}P^{-2}+Z^{-4}+P^{-1}.
 \]
-At $Z=P^{4/9}$ the diagonal, generic and double-exception terms
-each equal $P^{-4/9}$. The single-exception term is $P^{-17/36}$.
-The omitted nodes and $j>\sqrt{V'}$ save at least $P^{-1/2}$ by
+At $Z=P^{4/9}$ the diagonal and generic terms each equal $P^{-4/9}$.
+Balancing $Z^{-1}$ against $Z^8P^{-4}$ maximizes their common saving.
+The single-exception term is $P^{-17/36}$. The double-exception term
+is $P^{-4/9}$ with the first choice of $t$ and $P^{-14/27}$ with
+the second. The omitted nodes and $j>\sqrt{V'}$ save at least $P^{-1/2}$ by
 \eqref{first-primal} and the inverse moments above.\qedhere
 \par\end{samepage}
 \end{proof}
@@ -1575,9 +1599,11 @@ Restrict to $\lambda_1(\Lambda_u)\ge p^{4/3}$. In the $j=1$
 rectangles the number of triples at one prescribed integral
 determinant level per prime, summed over marked primes and lines,
 is $O_\epsilon(X^\epsilon P^{7-3/4})$, uniformly in the levels.
-Over all nodes, the content-weighted contribution of rank-three
-zero determinants to the dyadic factor of Lemma~\ref{average} is
-$O_\epsilon(X^\epsilon P^{9/4}/Q^2)$.
+Over all nodes, prescribe one integral level $w_p$ for $\det h$
+at each prime. In rational rank at least three the content-weighted
+contribution of these levels to the dyadic factor of
+Lemma~\ref{average} is $O_\epsilon(X^\epsilon P^{9/4}/Q^2)$.
+In particular this holds for the rank-three zero level.
 \end{lemma}
 \begin{proof}
 We first show that the degree-four determinant on every linear
@@ -1659,7 +1685,7 @@ the mean proportion is $O_\epsilon(X^\epsilon P^{-3/4})$ by
 Lemma~\ref{rect-square}. The bounded coset and dyadic factors
 give the asserted count.
 
-For the zero level let $V'=\min(r_u,cP^{1/3})$ as in
+For the weighted estimate let $V'=\min(r_u,cP^{1/3})$ as in
 Lemma~\ref{distinct-lines}. Write $\mathbb E$ for the node sum divided
 by $P^3$, and let $\mathcal B$ denote the nodes with
 $\lambda_1<p^{4/3}$. We have $\mathbb E[(V')^{-3}]\ll_\epsilon
@@ -1671,10 +1697,12 @@ X^\epsilon P^{-1}$ and $\mathbb E{\bf1}_{\mathcal B}
        (\mathbb E[(V')^{-3}])^{2/3}
  \ll_\epsilon X^\epsilon P^{-8/9}.
 \]
-On these nodes use the per-node weighted zero-level bound
-$O_\epsilon(X^\epsilon p^4/(V')^2)$ from Lemma~\ref{distinct-lines}.
-On the other nodes apply the seven-dimensional cube estimate just
-proved to $h/j$ for $j\mid k$, $j\le\sqrt{V'}$. The sides are
+On these nodes use the per-node weighted level bound
+$O_\epsilon(X^\epsilon p^4/(V')^2)$ from the proof of
+Lemma~\ref{distinct-lines}. For each $j\mid k$ the level of $h/j$
+must be $w_p/j^4$. A nonintegral level gives no points. On the
+other nodes apply the seven-dimensional cube estimate to this
+level for $j\le\sqrt{V'}$. The sides are
 $\asymp H_i/j$, all bounded below. Tiling at scale $H_6/j$ gives
 proportion $O_\epsilon(X^\epsilon j^2/(H_6H_7))$. The volume
 times the content weight $j$ is $O(p^4j^{-8})$, and $\sum_jj^{-6}$
@@ -1689,7 +1717,11 @@ Since $V'\gg1$, the third inverse moment bounds the normalized
 large-content cost by $O_\epsilon(X^\epsilon(P^{-1}+P^{-8/3}))$.
 The weighted node sum is consequently $O_\epsilon(X^\epsilon
 P^{7-3/4})$. The factor $P^{-4}Q^{-2}$ from \eqref{square-sum}
-gives the second assertion.
+gives the second assertion. Taking $w_p=p^6s^2$ for each integer
+$0\le s\le P^\rho$ gives $O_\epsilon(X^\epsilon P^{9/4+\rho}/Q^2)$
+for the whole range when $\rho\ge0$. This sharpens the corresponding
+small-square estimate in Lemma~\ref{distinct-lines}. It improves on
+the unrestricted square estimate $P^{23/9}/Q^2$ when $\rho<11/36$.
 \end{proof}
 
 \begin{samepage}
@@ -2762,22 +2794,19 @@ The resulting upper range overlaps Theorem~\ref{prime-to}, as required.
 \end{proof}
 
 \paragraph{The two limiting estimates.}
-At $P=X^{4/31}$ and $Q=X^{1/6}=P^{31/24}$ consider a conductor of size
-$P^2$, unit amplitude and $bd'=1$ in Lemma~\ref{dual-mean}.
-Then $L_\chi\asymp P^{17/24}$. The limiting saving from
-\eqref{even-moment} at moment $2s$ is
+At $P=X^{4/31}$ take $Q=X^{1/6}=P^{31/24}$. For $f\asymp P^2$,
+$|F_b|=1$ and $bd'=1$, the dual length in Lemma~\ref{dual-mean} is
+$L_\chi\asymp P^{17/24}$. The saving from \eqref{even-moment} is
 \[
  \frac{3/4-\max(0,\,2-17s/24)}{2s}.
 \]
-It is $1/24$ for $s=2$, $1/8$ for $s=3$ and at most $3/32$ for
-$s\ge4$. At the best of these exponents $P^{4-1/8}/Q^3=1$.
+It is $1/24$ for $s=2$, $1/8$ for $s=3$ and at most $3/32$
+thereafter. Even with the sixth moment, $P^{4-1/8}/Q^3=1$.
 At $P=X^{1/6}$ both terms of \eqref{large-dyad} equal $X^{5/6}$
-before losses. Thus the displayed bounds give no power saving at
-either endpoint for the unrestricted smooth $S_4$ stratum of
-valuation two. To deduce a Selmer second moment of $15$ one must
-control this middle interval and match the positive orbit integral,
-including its local weights and multiplicities, to the exact count
-of \cite{BSS}.
+before losses. A Selmer second moment of $15$ still requires control
+of smooth $S_4$ orbits of valuation two on $[4/31,1/6]$ and a match,
+with all local weights and multiplicities, between the positive orbit
+integral and the exact count in \cite{BSS}.
 
 \section{The fibre of the two ruling quartics}
 There is also a projection to two binary quartics of the original

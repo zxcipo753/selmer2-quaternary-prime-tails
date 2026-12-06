@@ -23,6 +23,21 @@ def square_sieve():
              4 * gamma - 3, double_z * gamma - 2, -4 * gamma, F(-1))
     assert terms[0] == terms[1] == terms[4] == max(terms) == -gamma
     assert terms[2] == -F(17, 36)
+    # A small fixed constant in t ~ z^(2/3) makes every 3-minor
+    # strictly smaller than the product of the two primes.
+    refined = F(2, 3)
+    assert 3 * refined == 2 and refined < 1
+    # Cauchy on N frequencies uses (N/t)^(1/2), with N <= t^9,
+    # O(t^8), O_eps(t^(4+eps)) in the three nonzero rank cases.
+    masses = [(dimension - 1) / F(2) for dimension in (9, 8, 4)]
+    assert masses == [4, F(7, 2), F(3, 2)]
+    contributions = [-cost + mass * refined for cost, mass in zip((4, 3, 2), masses)]
+    assert contributions == [F(-4, 3), F(-2, 3), F(-1)]
+    assert max([-refined] + contributions) == -refined
+    refined_z = 4 - refined
+    assert 9 - refined_z - 8 == -F(7, 3) < -1
+    assert refined_z * gamma - 2 == -F(14, 27) < -gamma
+    assert gamma == 4 - 8 * gamma  # diagonal vs generic bottleneck
     assert max(1, F(3, 2), 5, 9 - double_z, 4, 2, 3) - 8 < -1
     return 1 / (3 * (3 - gamma))
 
@@ -41,6 +56,11 @@ def rank_three():
     saving = max(good, bad, moment, F(4, 3) - 4)
     relative = 3 + saving
     assert relative == F(9, 4)
+    # One level w_p for each integer s <= P^rho costs at most P^rho.
+    all_squares = 3 - F(4, 9)
+    cross = all_squares - relative
+    assert cross == F(11, 36)
+    assert 1 / (3 * (relative + cross)) == F(3, 23)
     return 1 / (3 * relative)
 
 
