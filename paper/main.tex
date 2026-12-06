@@ -33,13 +33,18 @@ is a $p^{-1/10}$ saving at the first additional discriminant digit in
 boxes of side $p$. It follows by averaging the shortest relations of
 the rank-one lines in the space of symmetric matrices. For primes prime
 to $a$, the smooth weak-multiple locus admits a power saving up to
-$X^\alpha$ for each fixed $0<\eta<\alpha<10/81$ and $p\ge X^\eta$.
+$X^\alpha$ for each fixed $0<\eta<\alpha<29809/238041$ and $p\ge X^\eta$.
 Positive local measures at prime powers extend the average over the
-squarefree part of $a$. Counts of the eigenlines of short relations
-and a uniform thin-set estimate control square determinants. The
+squarefree part of $a$. A thin-set estimate on parallel sections of
+successive-minima rectangles controls square determinants. For the
+other nonsingular frequencies we apply Burgess's bound to the
+Poisson dual of the smoothed modulus sum. The
 rank-three frequency term alone saves a power for $\alpha<1/7$.
 A lattice neighbour treats discriminant valuation at least three
 at all polynomially large primes on the same coprime smooth locus.
+For valuation exactly two, a count of self-dual lattices over the
+original quartic order also gives a power saving for
+\(p\ge X^{\alpha_0}\) whenever \(7/20<\alpha_0<1/2\).
 \end{abstract}
 \maketitle
 \section{The tail in leading-coefficient slices}
@@ -117,7 +122,7 @@ affect the condition. On this locus the last test is equivalent to
 $p^2\mid D(B)$ by Hensel factorization at the double root.
 
 \begin{theorem}\label{prime-to}
-For fixed $0<\eta<\alpha<10/81$, the special generic integral orbit
+For fixed $0<\eta<\alpha<29809/238041$, the special generic integral orbit
 sum defined above, weighted by the number of $p\nmid a\kappa_0$
 in $[X^\eta,X^\alpha]$ with $B\in E_p$, is
 $O_{\eta,\alpha}(X^{5/6-c_{\eta,\alpha}})$ for some $c_{\eta,\alpha}>0$.
@@ -142,8 +147,13 @@ squarefree-modulus estimate. Lemma~\ref{extension} sharpens it by
 enlarging the positive counting measure and using the individual
 side lengths of the frequency box. Lemma~\ref{distinct-lines} uses
 the geometry of the eigenspaces to improve the square contribution.
-Large primes above the range of
-Theorem~\ref{prime-to} still enter the full second-moment problem.
+To pass $1/8$ we use the volumes of the minima rectangles as well
+as their shortest sides. Lemma~\ref{rect-square} selects how many
+long coordinates to retain. Lemma~\ref{dual-burgess} controls the
+local factors that accompany the dual character sum.
+Theorem~\ref{top-end} gives a separate upper range by keeping track
+of the index of the original quartic order. The interval between
+the two estimates still enters the second-moment problem.
 
 \section{The first additional discriminant digit}
 For an odd prime $p$ choose a representative $v$ for a projective
@@ -1155,6 +1165,290 @@ This yields $P^{-3/10}$. The other terms are those of
 Lemma~\ref{extension}.
 \end{proof}
 
+\subsection{Square determinants in rectangles}
+
+Write \(S_0=\sum_{i=1}^9(1+1/i)=29809/2520\) and
+\(\gamma=4/S_0=10080/29809\).
+A rectangle can have a single long side, several comparable long sides,
+or nine comparable sides. We apply a thin-set bound in a number of
+variables chosen from its actual side lengths. The exceptional
+parallel sections require an estimate stronger than the cost of
+discarding one short coordinate.
+
+\begin{lemma}\label{rect-square}
+With the cutoff and content weight of \eqref{square-sum}, the
+contribution to that sum from nonzero square determinants is
+\(O_\epsilon(X^\epsilon P^{7-\gamma})\).
+\end{lemma}
+\begin{proof}
+Work in characteristic zero on
+\(\mathcal H=\{h=h^t:\operatorname{tr}(Ah)=0\}\).
+First, the determinant on every affine hyperplane in \(\mathcal H\)
+is geometrically irreducible and reduced. Write the extra equation
+as \(\operatorname{tr}(Dh)=b\), with \(D\) independent of \(A\).
+For a kernel line \([w]\), the symmetric matrices killing \(w\)
+form \(\operatorname{Sym}^2(w^\perp)\), of dimension six, where
+\(\perp\) here uses the coordinate dot product. The two linear
+conditions on this space are independent except at finitely many
+\([w]\). Indeed the restriction of \(A\) never vanishes, and at an
+exception the quadratic form \(D-\lambda A\) has \(w^t x\) as a
+linear factor. Its rank is at most two, so there are at most four
+values of \(\lambda\), and at most two such factors for each.
+Over the complement the incidence is an affine bundle of rank four
+over an irreducible threefold. At the exceptions the fibres have
+dimension at most five.
+
+For each nonexceptional \(w\), the direction space of that affine
+fibre contains an invertible ternary form. To see this, a linear
+space of singular symmetric ternary matrices has dimension at most
+three. If it contains a rank-two element, put that element in the
+form \(\operatorname{diag}(1,1,0)\). Expanding the determinant
+shows that every element has bottom diagonal entry zero and its
+upper two entries in the last column lie on a fixed isotropic line
+in two dimensions. If their image has dimension one and the whole
+space has dimension at least four, the kernel of this column map
+contains every symmetric upper \(2\)-by-\(2\) block. Varying that
+block with a fixed nonzero column \(v\) makes
+\(v^t\operatorname{adj}(\text{block})v\) nonzero, a contradiction.
+A space consisting of forms of rank at most one has dimension at
+most one. This also proves existence of a rank-three matrix in
+the affine fibre by adding multiples of an invertible direction.
+At such a matrix the derivative of the determinant is represented
+by \(ww^t\), which is outside \(\langle A,D\rangle\) for generic
+\(w\). The determinant is therefore nonconstant and has a simple
+zero. Each component of its zero locus in the affine eight-space
+has dimension seven. The finite exceptional fibres cannot supply
+one, and the image closure of the open incidence is irreducible.
+This proves the hyperplane assertion.
+
+Consider a minima-coordinate cube of side \(L\ge1\), with
+\(h=h_0+Cz\), where \(C\) is an isomorphism onto \(\mathcal H\)
+over \(\Q\). All the coordinates, translations and coefficients
+below have polynomial size in \(X\). If \(E\) is a
+nonzero polynomial of bounded degree and
+coefficient height \(X^{O(1)}\), the square points on
+\(\{E=0\}\) in this cube number
+\begin{equation}\label{square-exception}
+ O_\epsilon(X^\epsilon L^{\,7+1/2}).
+\end{equation}
+Translate the cube by an integer vector. For a nonlinear absolutely
+irreducible hypersurface component this is Pila's uniform affine
+bound \cite[Theorem A]{Pila}. Integral points on a component not
+defined over \(\Q\) lie on its intersection with a distinct Galois
+conjugate, of dimension at most seven and bounded degree. The
+elementary grid bound for such varieties is \(O(L^7)\), by a finite
+linear projection with bounded integral coefficients (choose a centre
+outside the projective variety at infinity, of bounded degree).
+For a rational linear component solve for one coordinate with
+nonzero integral coefficient \(b_1\). Multiplication of the
+resulting determinant by \(b_1^4\) clears denominators and preserves
+the square test. In the other eight coordinates this is a nonzero
+constant times a geometrically irreducible, nonconstant polynomial
+by the hyperplane assertion. Its double cover is irreducible over
+\(\Q\), monic in the square-root variable. The uniform bound
+\cite[Theorem 2.13]{BPW} gives \eqref{square-exception}. Rational
+linear factors of a bounded-degree integer polynomial of polynomial
+height also have polynomial height, by the coefficient bound for
+factors. These estimates are uniform in the cube and in \(C\).
+
+In one of the rectangles for \(h/j\), \(j\le\sqrt V\), write
+\(V=\min(r_u,cP^{1/3})\). Order its sides \(N_1\ge\cdots\ge N_9\).
+They may be taken to satisfy
+\[
+ \prod_iN_i\asymp p^4/j^9,\qquad N_9\gg V/j.
+\]
+Both sides of the volume comparison follow from Minkowski's second
+theorem and transference, with the fixed enlargement in the
+minima coordinates. Fix \(1\le k\le9\), the long coordinates
+\(x=(z_1,\dots,z_k)\) and the base coordinates \(t\).
+Put \(g(x,t)=\det(h_0+Cz)\). Outside one bounded-degree
+hypersurface in the base, \(g(\,\cdot\,,t)\) is geometrically
+squarefree and is nonconstant in each nonzero rational direction
+of the \(x\)-space. We verify both properties uniformly.
+
+For each \(x_i\), the leading coefficient and the resultant of
+\(g,\partial_{x_i}g\) in \(x_i\) are nonzero polynomials in
+the other coordinates, by irreducibility and directional
+nonconstancy on the full space. Choose a nonzero coefficient of
+their product viewed as a polynomial in the other long coordinates.
+Away from the zero of this coefficient in \(t\), separability in
+\(x_i\) persists over the function field of those coordinates.
+Checking all \(i\) rules out every repeated geometric factor.
+For directional nonconstancy, take the determinant of the
+logarithmic Hessian in the \(k\) long directions, clearing powers
+of \(g\). This polynomial is nonzero since \(I_4\in\mathcal H\)
+and at \(I_4\) the Hessian of \(\log\det\) on real symmetric
+directions \(U,W\) is \(-\operatorname{tr}(UW)\), negative
+definite on every real subspace. Include one nonzero coefficient
+in \(x\) of the cleared polynomial in the exceptional product.
+On each remaining fibre that Hessian is invertible at a generic
+point, which excludes a constant direction. The resulting product
+in \(t\) has bounded degree and polynomial coefficient height.
+For \(k=9\) it is a nonzero constant.
+
+On a good fibre a rational linear change preserves squarefreeness
+and directional nonconstancy. In any new coordinate the resulting
+polynomial has a simple zero over the algebraic closure of the
+function field of the other coordinates. Its quadratic extension
+therefore ramifies in that variable, whereas an extension obtained
+from the other variables by adjoining constants is unramified there.
+A quadratic extension has no proper nontrivial intermediate field.
+This proves strong \((1,k)\)-allowability for the double cover,
+including when the specialized determinant has several distinct
+factors. Tile the long-coordinate box with cubes of side
+\(\asymp N_k\) at bounded total volume cost. Theorem 1.3 of
+\cite{BPW} gives a square proportion
+\(O_\epsilon(X^\epsilon N_k^{-k/(k+1)})\) for \(k\ge2\).
+For \(k=1\) Theorem 2.13 of the same paper gives the stated
+exponent \(1/2\). For the bad fibres tile the original
+nine-dimensional rectangle with cubes of side
+\(\asymp\max(1,V/j)\) and use \eqref{square-exception},
+giving proportion \(O_\epsilon(X^\epsilon(j/V)^{3/2})\).
+
+If \(T=\max_k N_k^{k/(k+1)}\), then
+\(\prod_i N_i\le T^{S_0}\). Choose an index attaining \(T\).
+The small-\(j\) count with its content weight is bounded per node by
+\[
+ \ll_\epsilon X^\epsilon \sum_{j\le\sqrt V}
+       \frac{j p^4}{j^9}
+       \left((j^9/p^4)^{1/S_0}+(j/V)^{3/2}\right)
+ \ll_\epsilon X^\epsilon p^4(p^{-\gamma}+V^{-3/2}).
+\]
+For \(j>\sqrt V\) the large-content calculation in the proof of
+Lemma~\ref{signed} gives \(O_\epsilon(X^\epsilon(p^4 V^{-2}+p^{4/3}))\),
+since in the range \(\sqrt V<j\le V\) the sum of \(j^{-8}\) is
+\(O(V^{-7/2})\). Averaging \(V^{-3/2}\) and \(V^{-2}\) by
+Lemma~\ref{distinct-lines} completes the proof.
+\end{proof}
+
+\subsection{The dual of the smoothed character sum}
+
+\begin{lemma}\label{dual-burgess}
+Put \(\nu=1/136\) and \(\delta_0=1/1000\). In the positive dyadic
+majorant for a common centered box, the normalized contribution from
+nonzero nonsquare determinants is
+\[
+ \ll_\epsilon X^\epsilon
+ \begin{cases}
+ P^{4-\nu}/Q^3,& Q\le P^{4/3+\delta_0},\\
+ P^4/Q^3,& Q>P^{4/3+\delta_0}.
+ \end{cases}
+\]
+The implied constant may also depend on the fixed polynomial scale
+bounds and on \(\eta\).
+\end{lemma}
+\begin{proof}
+Before spatial Poisson summation insert a fixed nonnegative smooth
+weight \(W(q/Q)\), supported in \((1/2,3)\) and at least one on
+\([1,2]\), in the positive extension of Lemma~\ref{extension}.
+Narrow the fixed Fourier support of the box majorant to keep
+\(\|h\|_\infty\le p^2/8\) up to \(q=3Q\). All the earlier unsigned
+bounds hold on this enlarged dyad. The signed estimates below apply
+to this majorant, whose unrestricted spatial sum dominates the
+original count. In the notation of Lemma~\ref{extension}, define
+\(k=\operatorname{cont}(h)_{(p')}\) and let \(g_3\) be the product
+of the odd primes \(\ell\ne p\) at which \(h\) has rank at most two.
+It divides a nonzero three-rowed minor. The local table gives
+\[
+ |F_b|\le k^2g_3,\qquad |F_b|\sqrt f\ll P .
+\]
+Indeed a trivial character at \(\ell^e\) or a reduction of rank zero
+costs at most the \(\ell\)-part of \(k^2\). The only other factor
+larger than one comes from rank two and costs \(\ell\).
+
+Let \(Z=P^\nu\). The unweighted number of triples \((p,u,h)\)
+with \(k>Z\) or \(g_3>Z\) is \(O_\epsilon(X^\epsilon P^7/Z)\).
+For \(k\) this is \eqref{content}. For \(g_3\) use the \(j=1\)
+minima rectangles of volume \(O(p^4)\) and shortest side
+\(\gg V\), with \(V\) from Lemma~\ref{rect-square}.
+Nodes with \(V\le C Z^2\) have relative mass
+\(O_\epsilon(X^\epsilon Z^2 P^{-1/3})=O_\epsilon(X^\epsilon/Z)\)
+by the first inverse moment. Suppose first that a prime \(\ell>Z\)
+divides \(g_3\). Subdivide the rectangle into cubes of side
+\(L\asymp V\). In their coordinates \(G=\det(h_0+Cz)\) is
+geometrically irreducible. A bounded integral shear makes its
+leading coefficient in one variable a nonzero constant \(c_1\)
+by using a direction \((1,v_2,\ldots,v_9)\) of bounded
+size outside the zero locus of the top form. Enlarge the sheared
+cube by a constant factor. The resultant with its derivative in
+this variable is a nonzero polynomial in the remaining eight
+coordinates. The bases where it vanishes cost \(O(L^8)\) points.
+At other bases it has \(O_\eta(1)\) prime divisors above \(Z\),
+since its value has polynomial size in \(X\) and \(P\ge X^\eta\).
+Rank at most two kills \(G\) and its derivative modulo \(\ell\).
+For \(\ell\nmid c_1\) the root count along the remaining interval
+is \(O(1+L/\ell)\). For the \(O_\eta(1)\) primes above \(Z\)
+dividing \(c_1\), the basis determinant is \(p^{14}\) times a
+bounded index and the full determinant polynomial is nonzero
+modulo \(\ell\ne p\), for large \(X\). The polynomial zero bound
+on a grid, or on residue cubes for \(\ell\le L\), gives
+\(O(L^8+L^9/\ell)\) points per such prime. Altogether the
+proportion is \(O_\eta(L^{-1}+Z^{-1})\).
+
+If all prime factors of \(g_3>Z\) are at most \(Z\), it has a
+squarefree divisor \(Z<m_1\le Z^2\). At a prime outside the
+bounded index and \(2p\), the minima basis is an isomorphism
+modulo that prime. The \(O(\ell^7)\) possibilities can be counted
+by choosing a two-plane containing the image and then a symmetric
+tensor on it. The ambient trace hyperplane has \(\ell^9\)
+elements. Hence the residue density modulo \(m_1\) is
+\(O_\epsilon(m_1^{-2+\epsilon})\), by the Chinese remainder
+theorem. Bounded index primes may be discarded from \(g_3\)
+at a bounded multiplicative cost, using a correspondingly smaller
+lower threshold for \(m_1\). Every side is \(\gg Z^2\), so the
+density bound applies to the rectangle up to a fixed factor.
+Summing over \(m_1\) and averaging \(V^{-1}\) prove the claim.
+The finitely many indices are uniformly bounded in dimension nine.
+
+For each exceptional triple use the old \(O_\epsilon(X^\epsilon
+P/Q^3)\) per-frequency bound. Otherwise \(|F_b|\le P^{3\nu}\).
+If \(f\le P^{2-8\nu}\), the interval bound supplies
+\(|F_b|\sqrt f\le P^{1-\nu}\).
+
+For large \(f\) write \(q=bn\). Expand the coprimality condition
+on \(n\) by divisors \(d\) of \(2p|\det h|\).
+The number of \(b,d\) is \(O_\epsilon(X^\epsilon)\) as before.
+For \(N=Q/(bd)\) one obtains a complete sum
+\(\sum_{v\in\Z}\chi(v)w_h(v/N)\), times the bounded factor
+\(\chi(d)\). The weight is
+\(w_h(x)=W(x)x^{-8}\widehat\phi(Rh/(Qp^2x))\), with the
+fixed dual coordinate conversion understood. All its derivatives
+are bounded uniformly because on the support of any contributing term
+\(Rh/(Qp^2)\) stays in a fixed compact set. The raw character
+sum is multiplied by \(Q^{-3}F_b\), including the dyadic average.
+
+Write \(L_\chi=f/N\). When \(Q\le P^{4/3+\delta_0}\) and
+\(f>P^{2-8\nu}\), one has \(L_\chi\ge f/Q\gg1\).
+Poisson summation modulo the primitive conductor gives, up to a
+scalar of modulus one,
+\[
+ \frac{N}{\sqrt f}\sum_{m\ne0}
+       \overline{\chi}(m)\widehat w_h(m/L_\chi).
+\]
+Burgess's interval bound \cite{Bur} with \(r=8\), followed by
+partial summation on the two half-lines, bounds the last display by
+\[
+ O_\epsilon\!\left(X^\epsilon\sqrt f\,
+       L_\chi^{-1/8} f^{9/256}\right).
+\]
+The odd part of \(f\) is squarefree. For a factor \(4\) or \(8\)
+split an interval into residue classes modulo that factor and
+translate the interval for the odd character using its inverse
+modulo the odd conductor. Periodicity extends the bound to lengths
+larger than the conductor. The large-\(f\) case has nontrivial odd
+part. Uniform Schwartz seminorms justify partial summation, including
+the tails. Using \(L_\chi\ge f/Q\) gives the multiplier
+\[
+ Q^{1/8} f^{-23/256}\ll P^{-12421/1632000}
+                 \le P^{-\nu},
+\]
+since \(2-8\nu=33/17\). Now apply \(|F_b|\sqrt f\ll P\).
+Multiply the per-frequency bounds by the local weight \(p^{-4}\)
+and sum the \(O(P^7)\) triples and their exceptional subset.
+For \(Q>P^{4/3+\delta_0}\) Lemma~\ref{extension} already gives
+the stated second bound on this smooth dyad.
+\end{proof}
+
 \subsection{Returning to the orbit integral}
 For Theorem~\ref{prime-to} remove the exceptional slices and the
 cusp as in Section~\ref{sec-orbit}. A nonzero discriminant of polynomial size
@@ -1164,7 +1458,8 @@ partition $n=d e q$ by $e=1,2$, with $q$ odd squarefree and $d$
 as before. On the remaining slices $q\gg X^\beta$, where
 $\beta=(1-\xi)(1/6-4\tau)-\theta$. At fixed outer $t$ the centered
 box of side $R\asymp h^{1+4\delta}$ is a uniform majorant for the
-real support. At fixed $d,e$ apply Lemma~\ref{distinct-lines} on dyadic
+real support. At fixed $d,e$ apply Lemmas~\ref{distinct-lines},
+\ref{rect-square} and \ref{dual-burgess} on dyadic
 $q\asymp Q$, enlarging the sum to all eligible $q$ in the dyad.
 On each dyad meeting the retained range, \eqref{balance} gives
 $R^{10}/Q^6\ll S^4t^4 X^{6\theta+\xi+20\delta/3}$.
@@ -1172,14 +1467,26 @@ Summing the factor $Q$ costs $O(K_0/d)$ at fixed $d,e$ and
 $\sum_{d\ {\rm powerful}}d^{-1}<\infty$. Since $K_0S^4t^4=S^5$,
 the relative bound for the main part, up to $X^\epsilon$, is
 \[
- X^{6\theta+\xi+20\delta/3}
-     \big(X^{-\eta}+X^{\alpha-\beta}+X^{4\alpha-3\beta}
-        +X^{7\alpha/3-2\beta}+X^{27\alpha/10-2\beta}\big).
+ \begin{split}
+ X^{6\theta+\xi+20\delta/3}\big(&X^{-\eta}+X^{\alpha-\beta}
+   +X^{(4-\nu)\alpha-3\beta}+X^{-3\delta_0\eta}\\
+   &+X^{7\alpha/3-2\beta}+X^{(3-\gamma)\alpha-2\beta}\big).
+ \end{split}
 \]
-First choose $\tau$ small enough that, writing $b_0=1/6-4\tau$,
-$m=\min(\eta,b_0-\alpha,3b_0-4\alpha,
-2b_0-7\alpha/3,2b_0-27\alpha/10)>0$.
-This is possible since $10/81<1/8$.
+Here \(P^4/Q^3\le P^{-3\delta_0}\) on the second range of
+Lemma~\ref{dual-burgess}. At \(\beta=1/6\) the three frequency
+endpoints for nonsquares, rank-three zeros and nonzero squares
+respectively are
+\[
+ \frac{1}{2(4-\nu)}=\frac{68}{543},\qquad
+ \frac17,\qquad
+ \frac{1}{3(3-\gamma)}=\frac{29809}{238041}.
+\]
+The last is the smallest and exceeds \(1/8\) by \(431/1904328\).
+First choose \(\tau\) small enough that, at
+\(b_0=1/6-4\tau\) in place of \(\beta\), all six powers inside
+parentheses are negative. Let \(m>0\) be the smallest of their
+absolute exponents.
 Choose $\delta$ with $20\delta/3<m/8$, then $\theta,\xi$ small
 enough that $6\theta+\xi<\min(\delta/6,m/8)$ and that replacing
 $b_0$ by $\beta$ decreases the minimum by less
@@ -1316,6 +1623,229 @@ $6\theta+\xi+20\delta/3<\min(\beta/10,\eta)/2$ and
 $6\theta+\xi<\delta/6$, which is possible by choosing the small
 parameters in this order: $\tau$, then $\delta$, then $\theta,\xi$.
 Summation and the bounded marked fibre prove the theorem.
+\end{proof}
+
+\section{An estimate at the upper end of the exact-square range}
+
+There is a second range in which one can count above the original
+quartic directly. At a smooth prime of discriminant valuation two,
+the quartic order has index exactly \(p\) locally. Although a
+quadratic residue space has \(p+1\) lines, its unit group identifies
+all lines that span the maximal order. Globally the unimodular form
+restricts each remaining genus of lattices to a translate of a
+two-torsion group.
+
+\begin{theorem}\label{top-end}
+For fixed \(7/20<\alpha_0<1/2\), the special generic orbit
+integral with a marked \(p\ge X^{\alpha_0}\), \(p\nmid a\kappa_0\),
+\(B\in E_p\) and \(v_p(D(B))=2\) is
+\(O_{\alpha_0}(X^{5/6-c_{\alpha_0}})\) for some \(c_{\alpha_0}>0\).
+\end{theorem}
+\begin{proof}
+Let \(F=F_B\) and \(g(x,y)=aF(x,y/a)\). The coefficients of \(g\)
+are integral by specialness, since the characteristic coefficients of
+\(T=-A^{-1}B\) are sums of principal minors of the corresponding
+sizes, and multiplication by \(A^{-1}\) preserves minor
+divisibility. This definition also works on the enlarged integral
+model. Write \(g=(a,b,c,d,e)\) in coefficient notation, so
+\(\det(zI-T)=z^4+bz^3+ac z^2+a^2d z+a^3e\).
+The quartic algebra \(K=\Q[T]\) is a field at a generic point.
+The binary quartic order \(R=R_g\) has basis
+\[
+ 1,\quad T,\quad (T^2+bT)/a,\quad
+           (T^3+bT^2+acT)/a^2
+\]
+and discriminant \(\Delta=\Disc(g)\), by \cite[\S2.3]{BSS}
+(equivalently take the root \(T/a\)
+in that construction). Its action preserves the given integral
+lattice. Indeed the linear and constant coefficients of
+\(\operatorname{adj}(zI-T)\) have entries given by sums of
+two- and three-rowed minors of \(T\), respectively. They are
+\(T^2+bT+acI\) and \(T^3+bT^2+acT+a^2dI\). Subtracting the
+integral scalar terms after division gives the stated operators.
+This use of all the special congruences removes the powers of
+\(a\) in the discriminant of the monic polynomial.
+
+Put \(\mathcal O=\mathcal O_K\). At \(p\) the leading coefficient
+is a unit and \(R_p=\Z_p[T]\). Hensel factorization splits off
+the two simple roots as an \'etale quadratic algebra with maximal
+order. The other quadratic factor has discriminant of valuation
+two since its resultant with the first is a unit. Completing
+the square at this odd prime gives \(z^2-p^2u\) with \(u\) a unit
+after a translation. Thus the corresponding order is
+\(\Z_p+p\mathcal O_d\), with \(\mathcal O_d\) unramified
+quadratic or split. In particular
+\[
+  [\mathcal O:R]=pm,\quad (p,m)=1,\qquad
+  |\Delta|=p^2m^2|\Disc K|.
+\]
+
+We bound the number of integral orthogonal orbits over \(g\) by
+\begin{equation}\label{ideal-fibre}
+ O_\epsilon\big(X^\epsilon m^{2/3}|\operatorname{Cl}(K)[2]|\big).
+\end{equation}
+Indeed the four-space is free of rank one over \(K\). An integral
+lattice corresponds to a fractional \(R\)-ideal \(I\), and
+self-adjointness forces its pairing to have the form
+\(\operatorname{Tr}_{K/\Q}(\xi xy)\). This follows by taking the
+linear functional \(z\mapsto\langle z,1\rangle\) and using trace
+duality. Unimodularity is precisely \(\xi I=I^\vee\), with
+the dual taken for the trace pairing. Isomorphisms are given by
+scaling by \(K^\times\). Counting all such pairings bounds the
+number with the prescribed \(A\), and imposing orientation costs
+at most two.
+
+Local maximal-order ideals are principal, so we can normalize by
+\(\mathcal O_\ell I_\ell=\mathcal O_\ell\).
+At \(p\) the \'etale component then has just one type. On the
+remaining component \(p\mathcal O_d\subset I_p^{(d)}
+\subset\mathcal O_d\). Its reduction either is the whole space
+or is a line generated by a unit. In the split case saturation
+requires both projections to be nonzero. Multiplication by a unit
+identifies every such line with the scalar line. This gives at most
+two local types, independently of \(p\).
+
+At \(\ell^j\parallel m\) with \(\ell>3\), choose a unit in the
+normalized lattice. Such an element exists since the nonunits
+lie in at most four proper residue subspaces, and \(4/\ell<1\).
+Dividing by this unit gives \(R_\ell\subset I_\ell\subset
+\mathcal O_\ell\). At \(2,3\) one can instead choose \(x\in I_\ell\)
+outside \(\ell^3\mathcal O_v\) in every field component \(K_v\), since
+the image of \(I_\ell\) in \(\mathcal O_v/\ell^3\mathcal O_v\)
+contains the scalar multiples of a unit, so the excluded
+proportion is at most \(4/\ell^3<1\). Then
+\(R_\ell\subset x^{-1}I_\ell\subset\ell^{-3}\mathcal O_\ell\).
+For fixed \(J_0=x^{-1}I_\ell\cap\mathcal O_\ell\) the extensions
+are subgroups of the \(\ell^3\)-torsion of
+\(\ell^{-3}\mathcal O_\ell/J_0\), which has at most \(\ell^{12}\)
+such torsion elements. This costs an absolute constant at \(2,3\).
+
+The group \(G=\mathcal O_\ell/R_\ell\) has order \(\ell^j\)
+and at most three generators, since \(1\) is primitive in
+\(\mathcal O_\ell\) and belongs to \(R_\ell\).
+It has \(O((j+1)^3\ell^{2j/3})\) subgroups. Indeed, for a group
+of a fixed elementary-divisor type \(H_0\), let \(a_i,b_i\)
+be the numbers of cyclic factors of \(G,H_0\), respectively,
+of order at least \(\ell^i\). Bound the number of images by
+\(|\operatorname{Hom}(H_0,G)|/|\operatorname{Aut}(H_0)|\).
+The numerator is \(\ell^{\sum_i a_i b_i}\) and the denominator is
+\(\gg\ell^{\sum_i b_i^2}\), since in an endomorphism the induced
+diagonal blocks for the equal elementary divisors need only be
+invertible modulo \(\ell\). For an embeddable type, \(0\le
+b_i\le a_i\le3\), whence \(b_i(a_i-b_i)\le2a_i/3\) and
+\(\sum_i a_i=j\). There are at most \((j+1)^3\) types. Multiplying
+over primes gives \(O_\epsilon(X^\epsilon m^{2/3})\) local type
+tuples, including the marked prime.
+
+For a fixed such tuple let \(S_I=(I:I)\). The ideal classes in
+this genus form a torsor for \(\operatorname{Pic}(S_I)\). The
+scalars identifying the local ideals give a finite idele, with
+local stabilizers \(S_{I,\ell}^{\times}\) and global equivalence by
+\(K^\times\). This description includes noninvertible \(I\)
+\cite[Theorem 4.6]{Mar}. If one class admits \(\xi I=I^\vee\), its twist
+by an invertible \(S_I\)-ideal \(J\) can admit a pairing only if
+\([J]^2=1\), since \((JI)^\vee=J^{-1}I^\vee\) locally and
+globally. For each class the possible \(\xi\)'s modulo isomorphism
+number at most \(|S_I^\times/(S_I^\times)^2|\), uniformly bounded
+by the unit theorem in degree four.
+
+The map \(\operatorname{Pic}(S_I)\to\operatorname{Cl}(\mathcal O)\)
+has kernel a quotient of the product of the unit quotients
+\(\mathcal O_\ell^\times/S_{I,\ell}^\times\) for
+\(\ell\mid pm\), by the same idelic description. Its two-torsion
+has size bounded by its size modulo squares, in fact equal to it.
+At odd \(\ell\) there are at most \(2^4\) unit square classes
+in \(\mathcal O_\ell^\times\), by reduction at primes of \(K\)
+and Hensel lifting. At \(2\) solving \(v+2v^2=z\) by Hensel
+lifting gives \(1+8z=(1+4v)^2\). Thus the kernel
+costs \(O_\epsilon(X^\epsilon)\) on two-torsion, proving
+\eqref{ideal-fibre}. The quartic-field bound of \cite[Theorem 1.1]{BST}
+in particular gives \(|\operatorname{Cl}(K)[2]|
+\ll_\epsilon |\Disc K|^{1/3+\epsilon}\). Thus the fibre is
+\(O_\epsilon(X^\epsilon(\sqrt X/p)^{2/3})\) on the real support.
+
+We give the real-discriminant cutoff needed for a uniform bound
+on the number of quartic representatives. Fix \(0<\lambda<1\).
+The contribution with \(0<|\Delta|\le X^{1-\lambda}\) saves a
+power even on the special integral model. Remove the exceptional
+slices, large \(t\), and the cusp as in Section~\ref{sec-orbit},
+at a multiplicity \(O_{\alpha_0}(1)\) for the marked prime.
+In the main box of side \(R\)
+we have \(D(B)=a^6\Delta\) and \(|a|^6X\ll h^{12}\ll R^{12}\).
+For a line lattice \(L(v)\) in the proof of Theorem~\ref{neighbour},
+its minima parallelepiped has diameter \(O(q/r_v)\) and spans a
+bounded-index sublattice. Attach a translate of this cell to each
+point, disjointly within each coset. The union stays in an
+enlarged box and satisfies
+\[
+ |D|/R^{12}\ll X^{-\lambda}+1/r_v
+\]
+by the bounded first derivatives of the fixed polynomial on a
+rescaled compact box. In a fixed direction with nonzero leading
+term, every univariate slice of \(D\) has degree twelve and
+constant leading coefficient. Its sublevel of size \(z\) has
+length \(O(z^{1/12})\), since every point there is within
+\(O(z^{1/12})\) of one of the twelve complex roots. Fubini,
+the cell volume and the line count therefore give
+\[
+ \ll_\epsilon R^{10}q^{-6+\epsilon}
+             \big(X^{-\lambda/12}+q^{-1/120}\big)
+\]
+points, using \(\mathbb E(r_v^{-1/12})\le
+(\mathbb E r_v^{-1})^{1/12}\). The estimates for \(q\) and
+\eqref{balance} give the required power saving. With \(\lambda,\tau\)
+fixed, choose the main-box parameter \(\delta\), then
+\(\theta,\xi\), so the loss in \eqref{balance} including the
+box enlargement is less than half of
+\(\min(\lambda/12,\beta/120)\), with \(6\theta+\xi<\delta/6\)
+for the cusp. This establishes the cutoff.
+
+For the real count split at \(t=X^\tau\). The large-\(t\) estimate
+of Section~\ref{sec-orbit} gives \(O_\epsilon(X^{5/6-2\tau+\epsilon})\)
+there, since the discriminant has \(O_{\alpha_0}(1)\) marked primes.
+On \(t\le X^\tau\) the coefficients of \(g\)
+are bounded, in order, by fixed multiples of
+\(S/t^4,S/t^2,S,St^2,St^4\), by the definition of the real
+weight. In particular \(H(g)\ll X\), \(|\Delta|\ll X\), and
+\(\|g\|\ll B_0=S X^{4\tau}\). The outer measure is bounded.
+An integral quartic orbit of discriminant \(\Delta\ne0\) has at
+most \(O(B_0^3/\sqrt{|\Delta|})\) representatives in this common
+box. To see this take two such representatives and decompose a
+connecting unimodular matrix by singular values \(\lambda,\lambda^{-1}\)
+and orthogonal factors. In rotated coordinates the first two
+coefficients of the source are \(O(B_0\lambda^{-4})\) and
+\(O(B_0\lambda^{-2})\). The discriminant polynomial lies in the
+ideal \((a,b^2)\) since setting \(a=0\) gives \(b^2\) times the cubic
+discriminant. Homogeneity gives \(|\Delta|\ll B_0^6\lambda^{-4}\).
+There are \(O(L^2)\) integral unimodular matrices of norm at most
+\(L\), since a primitive first column of norm \(r\) has \(O(1+L/r)\)
+completions for each determinant sign, and there are \(O(r)\)
+columns of sup norm \(r\). This proves the representative bound.
+
+On \(|\Delta|>X^{1-\lambda}\) the representative bound is
+\(O(X^{12\tau+\lambda/2})\). Multiplication by the fibre bound
+gives, for each marked orbit,
+\[
+ \ll_\epsilon X^{\epsilon+12\tau+\lambda/2}
+             \left(\frac{\sqrt X}{p}\right)^{2/3}.
+\]
+Each representative determines its leading coefficient and hence its
+monic resolvent. Generic irreducible quartics have Galois group
+\(S_4\) or \(A_4\), since every other transitive subgroup fixes a
+partition into two pairs and gives rational nonzero two-torsion,
+hence a nontrivial stabilizer \cite[Theorem 3.1]{ST}.
+Theorem 3 of \cite{ST} counts the required integral quartic
+orbits with their marks, upon retaining prime square divisors.
+With \(M=X^{\alpha_0}\), the contribution of the bounded \(t\)
+range is therefore
+\[
+ \ll_\epsilon X^{12\tau+\lambda/2+(2/3)(1/2-\alpha_0)+\epsilon}
+       \big(X^{5/6-\alpha_0}+X^{11/15}\big).
+\]
+Since \((2/3)(1/2-\alpha_0)<1/10\), choose \(\tau,\lambda>0\)
+small in terms of this margin and then the box parameters as above.
+Taking \(\epsilon>0\) sufficiently small gives a power saving
+in every range.
 \end{proof}
 
 \section{The fibre of the two ruling quartics}
@@ -1470,7 +2000,7 @@ the mathematical content of the paper. AI assistants (Codex and
 Antigravity) contributed substantially to proof exploration,
 verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \bibitem{BeSch} F. Beukers and H. P. Schlickewei,
 The equation $x+y=1$ in finitely generated groups,
 \href{https://webspace.science.uu.nl/~beuke106/s-units.pdf}{Acta Arith. 78 (1996), 189--199}.
@@ -1483,10 +2013,20 @@ rank of elliptic curves,
 \bibitem{BSS} M. Bhargava, A. Shankar and A. Swaminathan,
 The second moment of the size of the $2$-Selmer group of elliptic curves,
 \href{https://arxiv.org/abs/2110.09063}{arXiv:2110.09063}.
+\bibitem{BST} M. Bhargava, A. Shankar, T. Taniguchi, F. Thorne,
+J. Tsimerman and Y. Zhao, Bounds on 2-torsion in class groups of
+number fields and integral points on elliptic curves,
+\href{https://doi.org/10.1090/jams/945}{J. Amer. Math. Soc. 33 (2020), 1087--1099}.
 \bibitem{BPW} D. Bonolis, L. B. Pierce and K. Woo,
 Counting integral points in thin sets of type II: singularities,
 sieves, and stratification,
 \href{https://arxiv.org/abs/2505.11226}{arXiv:2505.11226}.
+\bibitem{Bur} D. A. Burgess, On character sums and $L$-series, II,
+\href{https://doi.org/10.1112/plms/s3-13.1.524}{Proc. London Math. Soc. (3) 13 (1963), 524--536}.
+\bibitem{Pila} J. Pila, Density of integral and rational points on varieties,
+\href{https://www.numdam.org/item/AST_1995__228__183_0/}{Ast\'erisque 228 (1995), 183--187}.
+\bibitem{Mar} S. Marseglia, Computing the ideal class monoid of an order,
+\href{https://doi.org/10.1112/jlms.12294}{J. Lond. Math. Soc. (2) 101 (2020), 984--1007}.
 \bibitem{ST} A. Shankar and T. Taniguchi,
 Secondary terms in the first moment of $|\operatorname{Sel}_2(E)|$,
 \href{https://arxiv.org/abs/2412.00995}{arXiv:2412.00995}.

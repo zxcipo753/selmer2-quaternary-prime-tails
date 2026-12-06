@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-06",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "language": "eng",
   "license": "CC-BY-4.0",
   "creators": [
@@ -16,7 +16,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "In the leading-coefficient slicing of Bhargava, Shankar, and Swaminathan for the second moment of the 2-Selmer group of elliptic curves, we prove unconditional prime-tail estimates directly on the space of special integral quaternary quadratic forms. For primes p > M dividing the leading coefficient a with p^2 dividing the binary quartic discriminant, we establish a normalized upper density O(sum_{p>M} p^{-2}) and a power saving O_eta(X^{5/6 - c_eta}) for p >= X^eta via a p^{-1/10} local saving on rank-one image-line lattices. For primes p not dividing a, we obtain a power saving on the smooth weak-multiple locus throughout the range X^eta <= p <= X^alpha for every fixed 0 < eta < alpha < 10/81 (with the rank-three zero-determinant frequency alone saving a power for alpha < 1/7), combining positive local measures at prime powers, eigenline deduplication for short dual relations, Bonolis-Pierce-Woo thin-set estimates, and Vermeulen's uniform affine dimension growth. We also construct an explicit self-dual lattice neighbour eliminating discriminant valuation at least three for all p >= X^eta without upper cutoff, and prove an explicit S-unit bound and genus-one fibre structure for the joint ruling-quartic projection.",
+  "description": "In the leading-coefficient slicing of Bhargava, Shankar, and Swaminathan for the second moment of the 2-Selmer group of elliptic curves, we prove unconditional prime-tail estimates directly on the space of special integral quaternary quadratic forms. For primes p > M dividing the leading coefficient a with p^2 dividing the binary quartic discriminant, we establish a normalized upper density O(sum_{p>M} p^{-2}) and a power saving O_eta(X^{5/6 - c_eta}) for p >= X^eta (Theorem 1.1). For primes p not dividing a, Version 2.0.0 extends the power saving on the smooth weak-multiple locus past 1/8 to all fixed 0 < eta < alpha < 29809/238041 (Theorem 1.2) by combining full nine-side rectangle thin-set estimates (saving P^{-10080/29809} on nonzero squares) with a smoothed dual-character-sum Burgess estimate (pushing non-principal characters to alpha < 68/543), while the rank-three zero-determinant frequency alone saves a power for alpha < 1/7. We also eliminate discriminant valuation at least three for all p >= X^eta via a self-dual lattice neighbour (Theorem 5.1), establish an independent upper-end power saving for exact-square primes p >= X^{alpha_0} for every fixed alpha_0 > 7/20 via quartic-order ideal fibres and Shankar-Taniguchi's binary-quartic tail estimate (Theorem 6.1), and determine the genus-one fibre and S-unit multiplicity bound of the joint ruling-quartic projection (Theorem 7.1).",
   "keywords": [
     "Number theory",
     "Binary quartic forms",
