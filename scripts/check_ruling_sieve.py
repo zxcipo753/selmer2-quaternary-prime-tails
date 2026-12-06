@@ -5,8 +5,43 @@ from fractions import Fraction
 from itertools import combinations, product
 from random import Random
 
-from check_local import symmetric_matrix
-from check_weak_slice import det3, invariants, ruling_quartic
+def symmetric_matrix(rng, radius):
+    result = [[0] * 4 for _ in range(4)]
+    for i in range(4):
+        for j in range(i, 4):
+            result[i][j] = result[j][i] = rng.randint(-radius, radius)
+    return result
+
+
+def det3(matrix):
+    (a, b, c), (d, e, f), (g, h, i) = matrix
+    return a*(e*i - f*h) - b*(d*i - f*g) + c*(d*h - e*g)
+
+
+def invariants(f):
+    a, b, c, d, e = f
+    return (12*a*e - 3*b*d + c*c,
+            72*a*c*e + 9*b*c*d - 27*a*d*d - 27*b*b*e - 2*c**3)
+
+
+def ruling_quartic(matrix, family):
+    basis = [[int(i == j) for j in range(4)] for i in range(4)]
+    e1, e2, e3, e4 = basis
+    minus_e3 = [-x for x in e3]
+    v, w = ((e1, minus_e3), (e2, e4)) if family == 1 else ((e1, e2), (minus_e3, e4))
+
+    def pairing(x, y):
+        return sum(x[i]*matrix[i][j]*y[j] for i, j in product(range(4), repeat=2))
+
+    def quadratic(x, y):
+        return (pairing(x[0], y[0]), pairing(x[0], y[1])+pairing(x[1], y[0]),
+                pairing(x[1], y[1]))
+
+    left, middle, right = quadratic(v, v), quadratic(v, w), quadratic(w, w)
+    coeffs = [0]*5
+    for i, j in product(range(3), repeat=2):
+        coeffs[i+j] += left[i]*right[j] - middle[i]*middle[j]
+    return coeffs
 
 
 METRIC = ((0, 0, 2), (0, -1, 0), (2, 0, 0))

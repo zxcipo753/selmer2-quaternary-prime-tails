@@ -4,7 +4,45 @@ from itertools import product
 from math import comb
 from random import Random
 
-from check_local import A, pencil_coefficients, quartic_disc, symmetric_matrix
+from itertools import permutations
+
+
+A = [[int(i + j == 3) for j in range(4)] for i in range(4)]
+
+
+def pencil_coefficients(left, right):
+    """Coefficients in order x^n, x^(n-1)y, ..., y^n, by Leibniz."""
+    n = len(left)
+    result = [0] * (n + 1)
+    for perm in permutations(range(n)):
+        inversions = sum(perm[i] > perm[j] for i in range(n) for j in range(i + 1, n))
+        term = [(-1) ** inversions]
+        for i, j in enumerate(perm):
+            updated = [0] * (len(term) + 1)
+            for power, coeff in enumerate(term):
+                updated[power] += coeff * left[i][j]
+                updated[power + 1] += coeff * right[i][j]
+            term = updated
+        for k, coeff in enumerate(term):
+            result[k] += coeff
+    return result
+
+
+def quartic_disc(form):
+    a, b, c, d, e = form
+    i = 12*a*e - 3*b*d + c*c
+    j = 72*a*c*e + 9*b*c*d - 27*a*d*d - 27*b*b*e - 2*c**3
+    quotient, remainder = divmod(4*i**3 - j*j, 27)
+    assert remainder == 0
+    return quotient
+
+
+def symmetric_matrix(rng, radius):
+    result = [[0] * 4 for _ in range(4)]
+    for i in range(4):
+        for j in range(i, 4):
+            result[i][j] = result[j][i] = rng.randint(-radius, radius)
+    return result
 
 
 def add(left, scale, right):

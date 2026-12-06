@@ -1,52 +1,25 @@
 # Prime tails for special quaternary quadratic forms in leading-coefficient slices
 
-**Authors:** Qian Peng (corresponding author, `qianpeng@student.unimelb.edu.au`, ORCID [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu (ORCID [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669))
+**Version 3.0.0** (December 6, 2026)
 
-**Version:** 2.0.0 (December 6, 2026)
+**Authors:** Qian Peng (`qianpeng@student.unimelb.edu.au`, ORCID [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu (ORCID [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669)).
 
-## Abstract
+## Summary of Main Results
 
-In the leading-coefficient slicing used to bound the second moment of the size of the 2-Selmer group, we estimate the special integral orbits for which a prime $p > M$ divides the leading coefficient $a$ and its square divides the discriminant of the original binary quartic. Their normalized upper density is $O(\sum_{p>M} p^{-2})$, and primes $p \ge X^\eta$ contribute $O_\eta(X^{5/6-c_\eta})$ at elliptic-curve height $X$ (Theorem 1.1). The local input is a $p^{-1/10}$ saving at the first additional discriminant digit in boxes of side $p$, proved by averaging the shortest relations of the rank-one lines in the space of symmetric matrices.
+In the Bhargava–Shankar–Swaminathan (BSS) special generic quaternary orbit integral at elliptic-curve height $X$, Version 3.0.0 narrows the remaining coprime polynomial-prime gap from $[29809/238041,\,7/20] \approx [0.12523,\,0.35]$ to **$[20989/166221,\,1/6] \approx [0.12627,\,0.16667]$** (width $13429/332442 \approx 0.04040$):
 
-For primes $p \nmid a$, the smooth weak-multiple locus admits a power saving up to $X^\alpha$ for each fixed $0 < \eta < \alpha < 29809/238041$ and $p \ge X^\eta$ (Theorem 1.2), improving past $1/8$ via full nine-side rectangle thin-set estimates on square determinants ($P^{-10080/29809}$ saving) and a smoothed Poisson-dual Burgess estimate on non-principal characters (reaching $\alpha < 68/543$), while the rank-three zero-determinant frequency alone saves a power for $\alpha < 1/7$. A self-dual lattice neighbour treats discriminant valuation at least three at all polynomially large primes $p \ge X^\eta$ without upper cutoff (Theorem 5.1). At the upper end of the exact-square range ($v_p(D(B)) = 2$), an independent quartic-order ideal-fibre analysis combined with Shankar-Taniguchi's binary-quartic tail estimate gives a power saving for all $p \ge X^{\alpha_0}$ for every fixed $7/20 < \alpha_0 < 1/2$ (Theorem 6.1). Finally, we determine the genus-one fibre and $S$-unit multiplicity bound of the joint ruling-quartic projection (Theorem 7.1).
+- **Dividing primes ($p \mid a$, Theorem 1.1):** Normalized tail above $M$ is $O(\sum_{p>M} p^{-2})$, with a power saving for $p \ge X^\eta$.
+- **Coprime lower range (Theorem 1.2):** Power saving on $X^\eta \le p \le X^\alpha$ for $0 < \eta < \alpha < 20989/166221$ (nonzero square determinants via primal first-minimum bounds in the determinant sieve; nonsquare determinants reach $12/95$ via a tenth moment from Heath-Brown's quadratic large sieve; rank-three zero determinants reach $1/7$).
+- **Coprime upper range (Theorem 6.2):** Power saving for every $p \ge X^{\alpha_0}$ with $\alpha_0 > 1/6$, via primitive cubic resolvent generators and the cubic $2$-torsion second moment $\sum_{|\operatorname{Disc} F| \le Y} |\operatorname{Cl}(F)[2]|^2 \ll_\epsilon Y^{5/4+\epsilon}$ (Lemma 6.1). An independent field-only argument yields $\alpha_0 > 557/3114 \approx 0.17887$.
+- **All-range strata (Theorem 5.1, Corollaries 5.2 & 6.3):** Singular reductions, discriminant valuation $v_p(D(B)) \ge 3$, and the entire generic $A_4$ family achieve a power saving for *every* $p \ge X^\eta$. The remaining coprime interval is confined to global $S_4$ quartic fields with smooth reduction and $v_p(D(B)) = 2$.
+- **Two ruling quartics fibre (Section 7):** Genus-one fibre analysis and $S$-unit finiteness bound.
 
-## What is new in Version 2.0.0
+## Repository Contents
 
-- **Theorem 1.2 sharpened past $1/8$**: upgraded from $\alpha < 10/81 \approx 0.123457$ to $\alpha < 29809/238041 \approx 0.125226$ via Lemma 4.5 (full nine-side rectangle Bonolis-Pierce-Woo thin-set optimization with Pila exceptional-slice control) and Lemma 4.6 (smoothed dual character sum with Burgess bound reaching $\alpha < 68/543$).
-- **New Theorem 6.1 (large-prime upper end)**: unconditional power saving $O_{\alpha_0}(X^{5/6 - c_{\alpha_0}})$ simultaneously covering all coprime smooth exact-square primes $p \ge X^{\alpha_0}$ for every fixed $7/20 < \alpha_0 < 1/2$, via non-maximal quartic-order ideal-type counting ($m^{2/3}|\operatorname{Cl}(K)[2]| \ll_\epsilon (\sqrt{X}/p)^{2/3}$) and Shankar-Taniguchi Theorem 3.
-
-## Repository contents
-
-- `paper/main.tex` - LaTeX source of the manuscript (33 pages).
-- `paper/main.pdf` - Compiled PDF of Version 2.0.0.
-- `scripts/check_local.py` - Finite checks for normal coordinates, local discriminant digits, CRT progressions, and numerical exponents.
-- `scripts/check_weak_slice.py` - Finite checks for marked smooth weak-multiple pencils, the fixed-$A$ lattice neighbour, and local residue counts.
-- `scripts/check_ruling_sieve.py` - Finite checks for the joint ruling covariant, plane identities, finite-field transforms, and annihilator residues.
-- `scripts/check_prime_power_sieve.py` - Finite checks for prime-power local measures, signed odd-modulus conductors, and eigenline counts.
-- `scripts/check_upper_and_burgess.py` - Finite witnesses and exact arithmetic for the rectangle thin-set, dual Burgess, and upper-end quartic-order estimates.
-
-## Reproducibility
-
-Compile the manuscript with Tectonic (or `pdflatex`):
-
-```bash
-tectonic -X compile paper/main.tex
-```
-
-Run all five standalone standard-library Python verification scripts (Python 3.8+):
-
-```bash
-python3 scripts/check_local.py
-python3 scripts/check_weak_slice.py
-python3 scripts/check_ruling_sieve.py
-python3 scripts/check_prime_power_sieve.py
-python3 scripts/check_upper_and_burgess.py
-```
+- `paper/main.tex` — AMS-LaTeX source (39 pages).
+- `paper/main.pdf` — Compiled preprint (`SHA-256: 7f771cb9584897815f1af1ce29f29b4b18b9d8ffcba59e909e8871371c1cedd7`).
+- `scripts/check_*.py` — Ten standalone Python 3 standard-library verification scripts (`for f in scripts/check_*.py; do python3 -I "$f" || exit 1; done`).
 
 ## Author contributions and use of AI
 
 Qian Peng and Peiwei Wu conceived the research program, posed the prime-tail and ruling-fibre problems for special quaternary quadratic forms, directed the proof strategy, and take full responsibility for the mathematical content of the paper. AI assistants (Codex and Antigravity) contributed substantially to proof exploration, verification scripting, and manuscript drafting.
-
-## License
-
-The manuscript (`paper/main.tex`, `paper/main.pdf`) is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The accompanying Python scripts (`scripts/`) are released under the MIT License. See `LICENSE` for details.

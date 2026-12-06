@@ -8,9 +8,53 @@ from itertools import product
 from math import gcd, isqrt
 import random
 import sys
-from check_local import A, pencil_coefficients
-from check_ruling_sieve import det4, multiply
-from check_weak_slice import det3, invariants
+from itertools import permutations
+
+
+A = [[int(i + j == 3) for j in range(4)] for i in range(4)]
+
+
+def pencil_coefficients(left, right):
+    """Coefficients in order x^n, x^(n-1)y, ..., y^n, by Leibniz."""
+    n = len(left)
+    result = [0] * (n + 1)
+    for perm in permutations(range(n)):
+        inversions = sum(perm[i] > perm[j] for i in range(n) for j in range(i + 1, n))
+        term = [(-1) ** inversions]
+        for i, j in enumerate(perm):
+            updated = [0] * (len(term) + 1)
+            for power, coeff in enumerate(term):
+                updated[power] += coeff * left[i][j]
+                updated[power + 1] += coeff * right[i][j]
+            term = updated
+        for k, coeff in enumerate(term):
+            result[k] += coeff
+    return result
+
+
+def det3(matrix):
+    (a, b, c), (d, e, f), (g, h, i) = matrix
+    return a*(e*i - f*h) - b*(d*i - f*g) + c*(d*h - e*g)
+
+
+def invariants(f):
+    a, b, c, d, e = f
+    return (12*a*e - 3*b*d + c*c,
+            72*a*c*e + 9*b*c*d - 27*a*d*d - 27*b*b*e - 2*c**3)
+
+
+def transpose(matrix):
+    return list(zip(*matrix))
+
+
+def multiply(left, right):
+    return [[sum(a*b for a, b in zip(row, column)) for column in transpose(right)]
+            for row in left]
+
+
+def det4(matrix):
+    return sum((-1)**j * value * det3([row[:j]+row[j+1:] for row in matrix[1:]])
+               for j, value in enumerate(matrix[0]))
 
 
 def check_exponents():
@@ -191,8 +235,22 @@ def check_large_roots():
     print("Large-square family checked at two primes, with roots 36 and 256.")
 
 
+def jacobi(a, n):
+    assert n > 0 and n % 2 == 1
+    result = 1
+    a %= n
+    while a:
+        while a % 2 == 0:
+            a //= 2
+            if n % 8 in (3, 5):
+                result *= -1
+        if a % 4 == n % 4 == 3:
+            result *= -1
+        a, n = n % a, a
+    return result if n == 1 else 0
+
+
 def check_dual_gauss():
-    from check_prime_power_sieve import jacobi
 
     def rem(dividend, divisor):
         out = list(dividend)

@@ -1,27 +1,30 @@
 {
   "title": "Prime tails for special quaternary quadratic forms in leading-coefficient slices",
+  "version": "3.0.0",
+  "publication_date": "2026-12-06",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-06",
-  "version": "2.0.0",
+  "access_right": "open",
+  "license": "mit",
   "language": "eng",
-  "license": "CC-BY-4.0",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
-  "description": "In the leading-coefficient slicing of Bhargava, Shankar, and Swaminathan for the second moment of the 2-Selmer group of elliptic curves, we prove unconditional prime-tail estimates directly on the space of special integral quaternary quadratic forms. For primes p > M dividing the leading coefficient a with p^2 dividing the binary quartic discriminant, we establish a normalized upper density O(sum_{p>M} p^{-2}) and a power saving O_eta(X^{5/6 - c_eta}) for p >= X^eta (Theorem 1.1). For primes p not dividing a, Version 2.0.0 extends the power saving on the smooth weak-multiple locus past 1/8 to all fixed 0 < eta < alpha < 29809/238041 (Theorem 1.2) by combining full nine-side rectangle thin-set estimates (saving P^{-10080/29809} on nonzero squares) with a smoothed dual-character-sum Burgess estimate (pushing non-principal characters to alpha < 68/543), while the rank-three zero-determinant frequency alone saves a power for alpha < 1/7. We also eliminate discriminant valuation at least three for all p >= X^eta via a self-dual lattice neighbour (Theorem 5.1), establish an independent upper-end power saving for exact-square primes p >= X^{alpha_0} for every fixed alpha_0 > 7/20 via quartic-order ideal fibres and Shankar-Taniguchi's binary-quartic tail estimate (Theorem 6.1), and determine the genus-one fibre and S-unit multiplicity bound of the joint ruling-quartic projection (Theorem 7.1).",
+  "description": "Version 3.0.0 narrows the coprime prime-tail middle gap in the Bhargava-Shankar-Swaminathan special quaternary orbit integral from [29809/238041, 7/20] to [20989/166221, 1/6] (width 13429/332442 ~ 0.0404). At the upper end, counting quartic orders via primitive cubic resolvent generators and the cubic class-group square-moment bound sum_{|Disc F| <= Y} |Cl(F)[2]|^2 << Y^{5/4+eps} lowers the threshold from 7/20 to 1/6 (with an independent cubic-field-only threshold 557/3114). At the lower end, primal first-minimum statistics raise the nonzero square-determinant threshold to 20989/166221 and a tenth moment from Heath-Brown's quadratic large sieve raises the nonsquare threshold to 12/95. Singular reductions, discriminant valuation at least 3, and the entire generic A_4 family are closed for every p >= X^eta.",
   "keywords": [
-    "Number theory",
-    "Binary quartic forms",
+    "binary quartic forms",
     "Selmer groups",
-    "Discriminant sieve",
-    "Successive minima"
-  ]
+    "discriminant sieve",
+    "successive minima"
+  ],
+  "notes": "Version 3.0.0 lowers the coprime upper threshold from 7/20 to 1/6 via primitive cubic resolvent generators and a Y^{5/4+eps} cubic 2-torsion second moment, raises the lower threshold from 29809/238041 to 20989/166221 (nonsquare to 12/95), and closes all singular reductions and the entire generic A_4 family for p >= X^eta."
 }
