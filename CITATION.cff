@@ -1,9 +1,8 @@
 cff-version: 1.2.0
+message: "Please cite the manuscript using the following bibliographic information."
 title: "Prime tails for special quaternary quadratic forms in leading-coefficient slices"
-message: "If you use this manuscript or verification suite, please cite it as below."
-type: software
-version: 3.0.0
-date-released: 2026-12-06
+version: 4.0.0
+date-released: "2026-12-06"
 authors:
   - family-names: Peng
     given-names: Qian
@@ -12,10 +11,16 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: https://orcid.org/0009-0008-3096-1669
-repository-code: https://github.com/zxcipo753/selmer2-quaternary-prime-tails
-license: MIT
-keywords:
-  - binary quartic forms
-  - Selmer groups
-  - discriminant sieve
-  - successive minima
+preferred-citation:
+  type: unpublished
+  title: "Prime tails for special quaternary quadratic forms in leading-coefficient slices"
+  year: 2026
+  notes: "Version 4.0.0, 6 December 2026."
+  authors:
+    - family-names: Peng
+      given-names: Qian
+      orcid: https://orcid.org/0009-0009-2486-2485
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: https://orcid.org/0009-0008-3096-1669
+

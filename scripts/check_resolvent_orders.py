@@ -1,4 +1,4 @@
-"""Cubic resolvent identities and all local étale splitting types. Standard library."""
+"""Cubic resolvent identities and all local etale splitting types. Standard library."""
 from itertools import product
 from random import Random
 
@@ -109,7 +109,7 @@ def main():
     for p in (2, 3, 5, 7):
         actual = {shape:local_count(shape,p) for shape in expected}
         assert actual == expected
-        print("étale subalgebras at", p, list(actual.values()))
+        print("etale subalgebras at", p, list(actual.values()))
 
 
 if __name__ == "__main__":

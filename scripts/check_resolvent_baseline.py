@@ -25,7 +25,7 @@ def log_bounds(x):
 
 
 def check_torsion_constant():
-    # BSTTTZ §5, equations (2) and (4), using monotonicity of beta in v.
+    # BSTTTZ section 5, equations (2) and (4), using monotonicity of beta in v.
     h0,h1 = F(86602540378,10**11), F(86602540379,10**11)
     assert 4*h0*h0 < 3 < 4*h1*h1
     def beta(v):

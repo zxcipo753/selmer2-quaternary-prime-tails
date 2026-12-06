@@ -1,25 +1,34 @@
 # Prime tails for special quaternary quadratic forms in leading-coefficient slices
 
-**Version 3.0.0** (December 6, 2026)
+**Authors:** Qian Peng (corresponding author, `qianpeng@student.unimelb.edu.au`, ORCID [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu (ORCID [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669))
 
-**Authors:** Qian Peng (`qianpeng@student.unimelb.edu.au`, ORCID [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu (ORCID [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669)).
+**Current release:** `v4.0.0` (44 pages, dated 6 December 2026)  
+**PDF:** `paper/main.pdf` (SHA-256 `f547d2096b40e29ef29047b5090176a12a58e3b060b1d521a76813d6d8736a5b`)
 
-## Summary of Main Results
+## Main results
 
-In the Bhargava–Shankar–Swaminathan (BSS) special generic quaternary orbit integral at elliptic-curve height $X$, Version 3.0.0 narrows the remaining coprime polynomial-prime gap from $[29809/238041,\,7/20] \approx [0.12523,\,0.35]$ to **$[20989/166221,\,1/6] \approx [0.12627,\,0.16667]$** (width $13429/332442 \approx 0.04040$):
+We establish two power-saving polynomial-prime ranges for square divisors of the discriminant in the special generic $\mathrm{PSO}_A(\mathbb{Z})$ orbit counts of the Bhargava–Shankar–Swaminathan second-moment sieve for $|\operatorname{Sel}_2(E)|$:
 
-- **Dividing primes ($p \mid a$, Theorem 1.1):** Normalized tail above $M$ is $O(\sum_{p>M} p^{-2})$, with a power saving for $p \ge X^\eta$.
-- **Coprime lower range (Theorem 1.2):** Power saving on $X^\eta \le p \le X^\alpha$ for $0 < \eta < \alpha < 20989/166221$ (nonzero square determinants via primal first-minimum bounds in the determinant sieve; nonsquare determinants reach $12/95$ via a tenth moment from Heath-Brown's quadratic large sieve; rank-three zero determinants reach $1/7$).
-- **Coprime upper range (Theorem 6.2):** Power saving for every $p \ge X^{\alpha_0}$ with $\alpha_0 > 1/6$, via primitive cubic resolvent generators and the cubic $2$-torsion second moment $\sum_{|\operatorname{Disc} F| \le Y} |\operatorname{Cl}(F)[2]|^2 \ll_\epsilon Y^{5/4+\epsilon}$ (Lemma 6.1). An independent field-only argument yields $\alpha_0 > 557/3114 \approx 0.17887$.
-- **All-range strata (Theorem 5.1, Corollaries 5.2 & 6.3):** Singular reductions, discriminant valuation $v_p(D(B)) \ge 3$, and the entire generic $A_4$ family achieve a power saving for *every* $p \ge X^\eta$. The remaining coprime interval is confined to global $S_4$ quartic fields with smooth reduction and $v_p(D(B)) = 2$.
-- **Two ruling quartics fibre (Section 7):** Genus-one fibre analysis and $S$-unit finiteness bound.
+- **Coprime lower range (`X^\eta <= p <= X^\alpha`, `0 < \eta < \alpha < 4/31`):**
+  - *Nonzero square determinants* raised from `20989/166221` to **`43/333`** via a dual square sieve on trace-zero symmetric matrices, ruling-quartic constraints on exceptional frequencies, and a discriminant sieve on rational pencils.
+  - *Nonsquare determinants* raised from `12/95` to **`4/31`** via affine dimension growth (Vermeulen, IMRN 2024) on seven-dimensional determinant slices (raising fixed-level average saving from $P^{-2/3}$ to $P^{-3/4}$) together with codimension-three rank-$\le 2$ residue tails and a sixth moment from Heath-Brown's quadratic large sieve.
+  - *Rank-three zero determinants* remain covered up to **`1/7`**.
+- **Coprime upper range (`p >= X^{\alpha_0}`, `\alpha_0 > 1/6`) & arithmetic subfamilies:**
+  - The joint weight of suborders and local ideal types at fixed `(K, p, m)` is sharpened from `m^{7/6}` to **`m / d_sf(m)`** (the largest square divisor of `m`, up to `X^\epsilon h_2(K)`), so squarefree unmarked indices contribute only `X^\epsilon`.
+  - Unresolved smooth global $S_4$, $v_p(D)=2$ exponent interval narrows from `[20989/166221, 1/6]` (width `13429/332442 ≈ 0.04040`) to **`[4/31, 1/6]`** (width **`7/186 ≈ 0.03763`**, a **6.83%** reduction).
+  - Unconditional subfamily overlap: if $m t_K \ge X^\mu$ the upper threshold drops to $\max(0, 1/6 - \mu/3)$ (overlapping `4/31` for $\mu > 7/62$); if $d_{\mathrm{sf}}(m) \ge X^\rho$ it drops to $\max(0, 1/6 - 13\rho/15)$ (overlapping for $\rho > 35/806$); fields with $h_2(F) \le d_F^\sigma$ ($\sigma < 17/138$) are covered on the whole polynomial range.
+  - Global $S_4$ polynomial overlap follows from a discriminant-ordered cubic bound $\sum_{d_F \le Y} h_2(F)^2 \ll_\epsilon Y^{b+\epsilon}$ with **`b < 155/138`** (versus `5/4` currently used).
+- **Closed strata (`p >= X^\eta`, any fixed `\eta > 0`):** primes dividing the leading coefficient (`O(\sum_{p>M} p^{-2})`), singular reductions on the discriminant hypersurface, discriminant valuation `v_p(D) >= 3`, and the entire generic $A_4$ family.
+- **Open scope:** The endpoints `4/31` and `1/6` are strict; the unconditional value of the full $2$-Selmer second moment remains open.
 
-## Repository Contents
+## Standalone verification scripts
 
-- `paper/main.tex` — AMS-LaTeX source (39 pages).
-- `paper/main.pdf` — Compiled preprint (`SHA-256: 7f771cb9584897815f1af1ce29f29b4b18b9d8ffcba59e909e8871371c1cedd7`).
-- `scripts/check_*.py` — Ten standalone Python 3 standard-library verification scripts (`for f in scripts/check_*.py; do python3 -I "$f" || exit 1; done`).
+The 16 standard-library Python scripts in `scripts/` check the exact rational threshold inequalities, finite-field determinant Fourier transforms, ruling-quartic obstructions, gradient spans on coordinate seven-spaces, and Smith elementary-divisor bounds on explicit quartic orders (all uniform estimates over arbitrary primes and fields are proved analytically in `paper/main.tex`). Run serially:
+
+```bash
+for f in scripts/check_*.py; do python3 -B "$f" || exit 1; done
+```
 
 ## Author contributions and use of AI
 
-Qian Peng and Peiwei Wu conceived the research program, posed the prime-tail and ruling-fibre problems for special quaternary quadratic forms, directed the proof strategy, and take full responsibility for the mathematical content of the paper. AI assistants (Codex and Antigravity) contributed substantially to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, posed the prime-tail and ruling-fibre problems for special quaternary quadratic forms, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.

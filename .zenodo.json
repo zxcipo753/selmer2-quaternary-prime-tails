@@ -1,6 +1,6 @@
 {
   "title": "Prime tails for special quaternary quadratic forms in leading-coefficient slices",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "publication_date": "2026-12-06",
   "upload_type": "publication",
   "publication_type": "preprint",
@@ -19,12 +19,12 @@
       "affiliations": []
     }
   ],
-  "description": "Version 3.0.0 narrows the coprime prime-tail middle gap in the Bhargava-Shankar-Swaminathan special quaternary orbit integral from [29809/238041, 7/20] to [20989/166221, 1/6] (width 13429/332442 ~ 0.0404). At the upper end, counting quartic orders via primitive cubic resolvent generators and the cubic class-group square-moment bound sum_{|Disc F| <= Y} |Cl(F)[2]|^2 << Y^{5/4+eps} lowers the threshold from 7/20 to 1/6 (with an independent cubic-field-only threshold 557/3114). At the lower end, primal first-minimum statistics raise the nonzero square-determinant threshold to 20989/166221 and a tenth moment from Heath-Brown's quadratic large sieve raises the nonsquare threshold to 12/95. Singular reductions, discriminant valuation at least 3, and the entire generic A_4 family are closed for every p >= X^eta.",
+  "description": "Version 4.0.0 narrows the unresolved coprime prime-tail interval for smooth global S_4 pencils of discriminant valuation two in the Bhargava-Shankar-Swaminathan special quaternary orbit count from [20989/166221, 1/6] to [4/31, 1/6] (width 7/186 ~ 0.03763, a 6.83% reduction). At the lower end, ruling-quartic constraints on dual exceptional frequencies and a discriminant sieve raise the nonzero square determinant endpoint from 20989/166221 to 43/333, while affine dimension growth on seven-dimensional determinant slices together with codimension-three rank-at-most-two residue tails and a sixth moment of quadratic character sums raise the nonsquare endpoint from 12/95 to 4/31. At the upper end, Smith elementary-divisor estimates sharpen the joint suborder and local ideal-type weight from m^{7/6} to the largest square divisor m/d_sf(m) (up to X^eps |Cl(K)[2]|), yielding unconditional subfamily overlaps when m t_K >= X^mu (mu > 7/62), d_sf(m) >= X^rho (rho > 35/806), or h_2(F) <= d_F^sigma (sigma < 17/138), and lowering the sufficient cubic 2-class-group square-moment exponent for global overlap to b < 155/138.",
   "keywords": [
     "binary quartic forms",
     "Selmer groups",
     "discriminant sieve",
     "successive minima"
   ],
-  "notes": "Version 3.0.0 lowers the coprime upper threshold from 7/20 to 1/6 via primitive cubic resolvent generators and a Y^{5/4+eps} cubic 2-torsion second moment, raises the lower threshold from 29809/238041 to 20989/166221 (nonsquare to 12/95), and closes all singular reductions and the entire generic A_4 family for p >= X^eta."
+  "notes": "Version 4.0.0 raises the coprime lower endpoint from 20989/166221 to 4/31 (43/333 for nonzero square determinants via ruling quartics, 4/31 for nonsquare determinants via seven-dimensional determinant slices and a sixth moment), sharpens the upper joint suborder/ideal-type weight from m^{7/6} to m/d_sf(m) with unconditional subfamily overlaps, and lowers the sufficient cubic square-moment exponent for polynomial overlap to b < 155/138."
 }
