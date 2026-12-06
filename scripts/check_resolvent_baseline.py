@@ -1,4 +1,4 @@
-"""Exact exponent ledger for the two coprime tails. Run with Python 3.8+."""
+"""Exact baseline exponents for the rectangle and generator estimates. Run with Python 3.8+."""
 from fractions import Fraction as F
 
 
@@ -137,9 +137,9 @@ def main():
     assert F(7,3)*old_target - F(1,3) == -F(16,1875)
     assert F(1, 6) - lower == F(13429, 332442)
     assert lower - F(29809, 238041) == F(1531880, 1465459743)
-    print("square / nonsquare / rank-three thresholds:", lower, nonsquare, F(1, 7))
-    print("upper / field-only / cyclic thresholds:", F(1, 6), F(557, 3114), F(671, 6342))
-    print("remaining width:", F(1, 6)-lower)
+    print("Baseline square / nonsquare / rank-three thresholds:", lower, nonsquare, F(1, 7))
+    print("Baseline upper / field-only / cyclic thresholds:", F(1, 6), F(557, 3114), F(671, 6342))
+    print("Baseline interval width:", F(1, 6)-lower)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
   "title": "Prime tails for special quaternary quadratic forms in leading-coefficient slices",
-  "version": "4.0.0",
-  "publication_date": "2026-12-06",
+  "version": "4.1.0",
+  "publication_date": "2026-12-07",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
@@ -19,12 +19,12 @@
       "affiliations": []
     }
   ],
-  "description": "Version 4.0.0 narrows the unresolved coprime prime-tail interval for smooth global S_4 pencils of discriminant valuation two in the Bhargava-Shankar-Swaminathan special quaternary orbit count from [20989/166221, 1/6] to [4/31, 1/6] (width 7/186 ~ 0.03763, a 6.83% reduction). At the lower end, ruling-quartic constraints on dual exceptional frequencies and a discriminant sieve raise the nonzero square determinant endpoint from 20989/166221 to 43/333, while affine dimension growth on seven-dimensional determinant slices together with codimension-three rank-at-most-two residue tails and a sixth moment of quadratic character sums raise the nonsquare endpoint from 12/95 to 4/31. At the upper end, Smith elementary-divisor estimates sharpen the joint suborder and local ideal-type weight from m^{7/6} to the largest square divisor m/d_sf(m) (up to X^eps |Cl(K)[2]|), yielding unconditional subfamily overlaps when m t_K >= X^mu (mu > 7/62), d_sf(m) >= X^rho (rho > 35/806), or h_2(F) <= d_F^sigma (sigma < 17/138), and lowering the sufficient cubic 2-class-group square-moment exponent for global overlap to b < 155/138.",
+  "description": "In the positive special quaternary orbit integral, coprime primes give power savings below exponent 4/31 and above 1/6. The remaining interval [4/31, 1/6] concerns global S_4 orbits with smooth reduction and discriminant valuation two. A determinant sieve on a trace hyperplane and a count on seven-dimensional sections give frequency endpoints 3/23 for nonzero squares and 4/27 for rank-three zeros. The upper and lower estimates overlap if the unmarked index has squarefree part at least X^rho with rho > 7/186, or if cubic resolvent two-torsion satisfies h_2(F) <= d_F^sigma with 0 < sigma < 209/1578. For a sufficiently small fixed eta > 0, the normalized positive orbit integral on M < p < X^eta is bounded by a constant times the sum of p^(-2) over p > M plus a power-saving error.",
   "keywords": [
     "binary quartic forms",
     "Selmer groups",
     "discriminant sieve",
     "successive minima"
   ],
-  "notes": "Version 4.0.0 raises the coprime lower endpoint from 20989/166221 to 4/31 (43/333 for nonzero square determinants via ruling quartics, 4/31 for nonsquare determinants via seven-dimensional determinant slices and a sixth moment), sharpens the upper joint suborder/ideal-type weight from m^{7/6} to m/d_sf(m) with unconditional subfamily overlaps, and lowers the sufficient cubic square-moment exponent for polynomial overlap to b < 155/138."
+  "notes": "A rank-sensitive third-prime sieve raises the nonzero-square frequency endpoint to 3/23. The third inverse moment of short relations and a seven-dimensional level count raise the rank-three zero endpoint to 4/27. Common divisibility of the generator index gives the squarefree-part threshold 7/186, and counting recovered binary quartics at small index gives the class-group threshold 209/1578. Ambient local density and small-modulus equidistribution give a uniform small-prime tail for the positive orbit integral."
 }

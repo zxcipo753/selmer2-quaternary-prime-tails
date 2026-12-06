@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite the manuscript using the following bibliographic information."
 title: "Prime tails for special quaternary quadratic forms in leading-coefficient slices"
-version: 4.0.0
-date-released: "2026-12-06"
+version: 4.1.0
+date-released: "2026-12-07"
 authors:
   - family-names: Peng
     given-names: Qian
@@ -15,7 +15,7 @@ preferred-citation:
   type: unpublished
   title: "Prime tails for special quaternary quadratic forms in leading-coefficient slices"
   year: 2026
-  notes: "Version 4.0.0, 6 December 2026."
+  notes: "Candidate version 4.1.0, 7 December 2026."
   authors:
     - family-names: Peng
       given-names: Qian

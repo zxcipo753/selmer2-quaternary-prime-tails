@@ -81,7 +81,7 @@ def check_exponents():
     sides = [gamma * (1 + F(1, i)) for i in range(1, 10)]
     assert sum(sides) == 4
     assert all(x * F(i, i+1) == gamma for i, x in enumerate(sides, 1))
-    print("Exact endpoints:", critical, nonsquare, F(1, 7), F(7, 20))
+    print("Rectangle and Burgess baseline endpoints:", critical, nonsquare, F(1, 7), F(7, 20))
 
 
 def chart_vectors(s, t):

@@ -1,33 +1,35 @@
 # Prime tails for special quaternary quadratic forms in leading-coefficient slices
 
-**Authors:** Qian Peng (corresponding author, `qianpeng@student.unimelb.edu.au`, ORCID [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu (ORCID [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669))
+Qian Peng (corresponding author, [email](mailto:qianpeng@student.unimelb.edu.au), [ORCID](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu ([ORCID](https://orcid.org/0009-0008-3096-1669))
 
-**Current release:** `v4.0.0` (44 pages, dated 6 December 2026)  
-**PDF:** `paper/main.pdf` (SHA-256 `f547d2096b40e29ef29047b5090176a12a58e3b060b1d521a76813d6d8736a5b`)
+[Local candidate manuscript](paper/main.pdf) · v4.1.0 · 7 December 2026 · 48 pages
 
-## Main results
+SHA-256 `58e1cf8f0b0768d02f476c6b774d3ca2e3e002477e8482755d0ec1a4445c3c77`
 
-We establish two power-saving polynomial-prime ranges for square divisors of the discriminant in the special generic $\mathrm{PSO}_A(\mathbb{Z})$ orbit counts of the Bhargava–Shankar–Swaminathan second-moment sieve for $|\operatorname{Sel}_2(E)|$:
+[Published v4.0.0](https://doi.org/10.5281/zenodo.24895356)
 
-- **Coprime lower range (`X^\eta <= p <= X^\alpha`, `0 < \eta < \alpha < 4/31`):**
-  - *Nonzero square determinants* raised from `20989/166221` to **`43/333`** via a dual square sieve on trace-zero symmetric matrices, ruling-quartic constraints on exceptional frequencies, and a discriminant sieve on rational pencils.
-  - *Nonsquare determinants* raised from `12/95` to **`4/31`** via affine dimension growth (Vermeulen, IMRN 2024) on seven-dimensional determinant slices (raising fixed-level average saving from $P^{-2/3}$ to $P^{-3/4}$) together with codimension-three rank-$\le 2$ residue tails and a sixth moment from Heath-Brown's quadratic large sieve.
-  - *Rank-three zero determinants* remain covered up to **`1/7`**.
-- **Coprime upper range (`p >= X^{\alpha_0}`, `\alpha_0 > 1/6`) & arithmetic subfamilies:**
-  - The joint weight of suborders and local ideal types at fixed `(K, p, m)` is sharpened from `m^{7/6}` to **`m / d_sf(m)`** (the largest square divisor of `m`, up to `X^\epsilon h_2(K)`), so squarefree unmarked indices contribute only `X^\epsilon`.
-  - Unresolved smooth global $S_4$, $v_p(D)=2$ exponent interval narrows from `[20989/166221, 1/6]` (width `13429/332442 ≈ 0.04040`) to **`[4/31, 1/6]`** (width **`7/186 ≈ 0.03763`**, a **6.83%** reduction).
-  - Unconditional subfamily overlap: if $m t_K \ge X^\mu$ the upper threshold drops to $\max(0, 1/6 - \mu/3)$ (overlapping `4/31` for $\mu > 7/62$); if $d_{\mathrm{sf}}(m) \ge X^\rho$ it drops to $\max(0, 1/6 - 13\rho/15)$ (overlapping for $\rho > 35/806$); fields with $h_2(F) \le d_F^\sigma$ ($\sigma < 17/138$) are covered on the whole polynomial range.
-  - Global $S_4$ polynomial overlap follows from a discriminant-ordered cubic bound $\sum_{d_F \le Y} h_2(F)^2 \ll_\epsilon Y^{b+\epsilon}$ with **`b < 155/138`** (versus `5/4` currently used).
-- **Closed strata (`p >= X^\eta`, any fixed `\eta > 0`):** primes dividing the leading coefficient (`O(\sum_{p>M} p^{-2})`), singular reductions on the discriminant hypersurface, discriminant valuation `v_p(D) >= 3`, and the entire generic $A_4$ family.
-- **Open scope:** The endpoints `4/31` and `1/6` are strict; the unconditional value of the full $2$-Selmer second moment remains open.
+## Results
 
-## Standalone verification scripts
+The paper studies square divisors of the discriminant $D(B)$ in the positive special quaternary orbit integral of Bhargava, Shankar and Swaminathan. Throughout, $X$ is elliptic-curve height and primes counted in the coprime tail satisfy $p\nmid a\kappa_0$.
 
-The 16 standard-library Python scripts in `scripts/` check the exact rational threshold inequalities, finite-field determinant Fourier transforms, ruling-quartic obstructions, gradient spans on coordinate seven-spaces, and Smith elementary-divisor bounds on explicit quartic orders (all uniform estimates over arbitrary primes and fields are proved analytically in `paper/main.tex`). Run serially:
+- The orbit integral saves a power of $X$ for $X^\eta\le p\le X^\alpha$ with $0<\eta<\alpha<4/31$, and for $p\ge X^{\alpha_0}$ with $\alpha_0>1/6$. On the positive dyadic majorant the frequency endpoints are $3/23$ for nonzero square determinants, $4/31$ for nonsquares, and $4/27$ for rank-three zero determinants.
+- For some fixed $\eta_*,c>0$, the coprime tail on $M<p<X^{\eta_*}$ is $O(X^{5/6}\sum_{p>M}p^{-2}+X^{5/6-c})$, uniformly above the fixed exceptional primes. The normalized limiting tail for primes dividing the leading coefficient is also $O(\sum_{p>M}p^{-2})$.
+- Write $m$ for the unmarked quartic index, $F$ for the cubic resolvent field, and $|\operatorname{Disc}K|=t_K^2d_F$. If $m t_K\ge X^\mu$ with $\mu>7/62$, the upper and lower ranges overlap. If the squarefree part of $m$ is at least $X^\rho$, the upper range starts at any $\alpha_0>\max(0,1/6-\rho)$, with overlap for $\rho>7/186$. The same overlap holds for $h_2(F)=|\operatorname{Cl}(F)[2]|\le d_F^\sigma$ when $0<\sigma<209/1578$.
+- Singular reductions, valuations at least three, and the generic $A_4$ family have power savings for all $p\ge X^\eta$, for every fixed $\eta>0$. For unrestricted global $S_4$ orbits with smooth reduction and valuation two, the unresolved interval of prime exponents is $[4/31,1/6]$. A discriminant-ordered cubic square-moment exponent $b<155/138$ would suffice for overlap. Deducing a Selmer second moment of $15$ also requires matching the positive orbit integral to the exact Selmer count.
 
-```bash
+## Verification
+
+The 16 standalone Python scripts use the standard library. They check exact exponent balances, complete determinant transforms by rank over the fields of three and five elements, and finite examples of the ruling and order calculations. The uniform counting estimates and external theorem applications are proved in the [manuscript source](paper/main.tex). Run the scripts in sequence.
+
+~~~sh
 for f in scripts/check_*.py; do python3 -B "$f" || exit 1; done
-```
+~~~
+
+For the PDF, use Tectonic 0.17.0 with the UTC date fixed to 7 December 2026.
+
+~~~sh
+SOURCE_DATE_EPOCH=1796601600 tectonic -Z deterministic-mode paper/main.tex
+~~~
 
 ## Author contributions and use of AI
 

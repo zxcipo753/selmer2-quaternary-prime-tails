@@ -13,40 +13,54 @@ def determinant(a,b,c,d,e,f,g,h,i,j):
             -d*(b*(f*i-g*h)-e*(c*i-d*h)+f*(c*g-d*f)))
 
 
-def check_complete_transform():
-    p = 3
-    reps = [(0,)*k+(1,)*(4-k) for k in range(5)]
-    reps += [(0,)*k+(1,)*(3-k)+(2,) for k in range(4)]
-    hist = [[0]*p for _ in reps]
-    # A has ones at (1,4),(2,3) and their transposes.
-    # Test the trace-hyperplane transform at representatives of several ranks.
-    probe = [(0,0,0,0),(1,0,0,0),(1,1,0,0),(1,1,1,1),(1,2,1,2)]
-    sliced = [[0]*p for _ in probe]
-    for a,b,c,d,e,f,g,h,i,j in product(range(p), repeat=10):
-        char = (0,1,-1)[determinant(a,b,c,d,e,f,g,h,i,j)%p]
-        if not char:
-            continue
-        diag = a,e,h,j
-        for freq, counts in zip(reps,hist):
-            counts[sum(x*y for x,y in zip(freq,diag))%p] += char
-        if (d+f)%p == 0:
-            for freq, counts in zip(probe,sliced):
-                counts[sum(x*y for x,y in zip(freq,diag))%p] += char
-    s0 = p*(p**3-p**2)*(p**2+p+1)*p*(p-1)
-    s1 = p**2*(p**6-p**5-p**3+p**2)
-    rank_value = [s0,s1,p**4-p**5,p**4-p**5,p**4]
-    for freq, h in zip(reps,hist):
-        assert h[1]==h[2] and h[0]-h[1]==rank_value[sum(x!=0 for x in freq)]
-    for freq,h in zip(probe,sliced):
-        ranks = []
+def fourier_integer(histogram):
+    """Read an integer value using 1 + zeta + ... + zeta^(p-1) = 0."""
+    assert len(set(histogram[1:])) == 1
+    return histogram[0] - histogram[1]
+
+
+def check_complete_transform(p, expected):
+    squares = {x * x % p for x in range(1, p)}
+    character = [0] + [1 if x in squares else -1 for x in range(1, p)]
+    nonsquare = next(x for x in range(1, p) if x not in squares)
+    # Both isometry types in every positive rank, and the zero matrix.
+    reps = [(0,) * (4-r) + (1,) * r for r in range(5)]
+    reps += [(0,) * (4-r) + (1,) * (r-1) + (nonsquare,) for r in range(1, 5)]
+    hist = [[0] * p for _ in reps]
+    probes = [(0,0,0,0), (1,0,0,0), (1,1,0,0), (1,1,1,1),
+              (1,nonsquare,1,nonsquare)]
+    sliced = [[0] * p for _ in probes]
+
+    # Sum over each diagonal fibre once, then test all the characters.
+    # The inner loop visits all p^6 off-diagonal arrays with constant memory.
+    for diag in product(range(p), repeat=4):
+        a, e, h, j = diag
+        whole_sum = slice_sum = 0
+        for b, c, d, f, g, i in product(range(p), repeat=6):
+            sign = character[determinant(a,b,c,d,e,f,g,h,i,j) % p]
+            whole_sum += sign
+            if (d + f) % p == 0:
+                slice_sum += sign
+        for freq, counts in zip(reps, hist):
+            counts[sum(x*y for x,y in zip(freq,diag)) % p] += whole_sum
+        for freq, counts in zip(probes, sliced):
+            counts[sum(x*y for x,y in zip(freq,diag)) % p] += slice_sum
+
+    high = p**4 * (p-1) * (p**3-1)
+    values = (high, high, p**4 - p**5, p**4 - p**5, p**4)
+    assert values == expected
+    for freq, counts in zip(reps, hist):
+        assert fourier_integer(counts) == values[sum(x != 0 for x in freq)]
+    for freq, counts in zip(probes, sliced):
+        pencil_sum = 0
         for t in range(p):
-            # B+tA splits into the two symmetric binary blocks.
+            # B+tA splits into two symmetric binary blocks.
             rank = 0
-            for x,y in [(freq[0],freq[3]),(freq[1],freq[2])]:
-                rank += 2 if (x*y-t*t)%p else int(any((x,y,t)))
-            ranks.append(rank)
-        assert h[1]==h[2] and (h[0]-h[1])*p == sum(rank_value[r] for r in ranks)
-    print("Full and trace-hyperplane transforms over F_3:", len(reps)+len(probe), "frequencies")
+            for x, y in ((freq[0], freq[3]), (freq[1], freq[2])):
+                rank += 2 if (x*y - t*t) % p else int(any((x,y,t)))
+            pencil_sum += values[rank]
+        assert p * fourier_integer(counts) == pencil_sum
+    print("F_%d: ranks 0 through 4:" % p, *values, "(%d pencil averages)" % len(probes))
 
 
 def check_large_physical_boxes():
@@ -68,6 +82,7 @@ def check_large_physical_boxes():
 
 
 if __name__=="__main__":
-    check_complete_transform()
+    check_complete_transform(3, (4212, 4212, -162, -162, 81))
+    check_complete_transform(5, (310000, 310000, -2500, -2500, 625))
     check_large_physical_boxes()
 
