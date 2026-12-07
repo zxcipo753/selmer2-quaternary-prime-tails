@@ -2,9 +2,9 @@
 
 Qian Peng (corresponding author, [email](mailto:qianpeng@student.unimelb.edu.au), [ORCID](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu ([ORCID](https://orcid.org/0009-0008-3096-1669))
 
-[Local candidate manuscript](paper/main.pdf) · v4.1.0 · 7 December 2026 · 48 pages
+[Manuscript PDF](paper/main.pdf) · v4.1.0 · 7 December 2026 · 48 pages
 
-SHA-256 `7e03e1af4576cc25d60d2166ce746206dab5f27cfd7a5174c7667f36df43e764`
+SHA-256 `8f07a26115a88a5579c99776bbaa55e9e41a00e4bea76e0a30aef7eb5a8d48cb`
 
 [Published v4.0.0](https://doi.org/10.5281/zenodo.24895356)
 
